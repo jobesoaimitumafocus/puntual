@@ -1,0 +1,96 @@
+<!--META
+{ "path": "feriados/", "nav": "feriados", "script": "feriados.js", "crumbs": [], "short": "Feriados",
+  "title": "Feriados 2027: calendario oficial y fines de semana largos",
+  "description": "Calendario de feriados 2027 y 2026 de Perú, México, Colombia, Chile, Argentina, Ecuador y Bolivia: feriados nacionales, días no laborables, fines de semana largos y puentes.",
+  "faq": [
+    ["¿Qué diferencia hay entre un feriado y un día no laborable?", "<p>En un <strong>feriado</strong> todos descansan y, si trabajas sin descanso a cambio, te deben pagar más. En Perú, un <strong>día no laborable</strong> es obligatorio solo para el sector público; en el sector privado depende de lo que acuerde tu empleador, y las horas se recuperan después.</p>"],
+    ["¿Qué es un fin de semana largo?", "<p>Son tres o más días seguidos de descanso, cuando un feriado cae lunes o viernes, o se junta con otro feriado. En el calendario los marcamos para que planifiques con tiempo.</p>"],
+    ["¿Qué es un puente?", "<p>Es un día de trabajo que queda entre un feriado y el fin de semana, por ejemplo un lunes antes de un feriado en martes. Si te lo dan libre o lo pides de vacaciones, armas cuatro días de descanso. No es un feriado: depende de tu empleador.</p>"],
+    ["¿Qué pasa si trabajo en un feriado?", "<p>Depende del país. En Perú, si trabajas un feriado y no te dan otro día de descanso, te deben pagar el día con un recargo del 100%. Puedes calcularlo con nuestra <a href=\"{{BASE}}feriado-trabajado/\">calculadora de feriado trabajado</a>.</p>"],
+    ["¿Puedo llevar estos feriados a mi calendario?", "<p>Sí. Con el botón «Agregar a mi calendario» descargas un archivo que se abre en el calendario de tu iPhone, Android, Google Calendar u Outlook, con todos los feriados del año.</p>"],
+    ["¿Qué significa «Falta decreto» o «En evaluación»?", "<p>«Falta decreto» indica que la fecha sigue la regla de la ley, pero el Gobierno todavía no publica el decreto oficial del año. «En evaluación» indica que hay un proyecto que podría cambiar la fecha. En ambos casos la actualizaremos apenas salga la norma.</p>"]
+  ] }
+-->
+<section class="page-head">
+  <div class="wrap">
+    {{CRUMBS}}
+    <h1 id="h1">Feriados <span data-v="year">2027</span> en <span data-v="country">Perú</span></h1>
+    <p class="lead">Todos los feriados del año, los días no laborables y los fines de semana largos, con la norma que los respalda.</p>
+    <div class="meta-line"><span class="tag tag-brand">{{ICON:check}} Revisado el {{UPDATED}}</span></div>
+  </div>
+</section>
+
+<section class="section-tight" style="padding-top:0">
+  <div class="wrap">
+    <div class="toolbar no-print">
+      <label class="sr-only" for="country">País</label>
+      <select class="select" id="country">
+        <option value="PE">Perú</option><option value="MX">México</option><option value="CO">Colombia</option>
+        <option value="CL">Chile</option><option value="AR">Argentina</option><option value="EC">Ecuador</option><option value="BO">Bolivia</option>
+      </select>
+      <div class="seg" role="radiogroup" aria-label="Año">
+        <input type="radio" name="year" id="y2026" value="2026"><label for="y2026">2026</label>
+        <input type="radio" name="year" id="y2027" value="2027" checked><label for="y2027">2027</label>
+      </div>
+      <span class="spacer"></span>
+      <div class="toolbar-actions">
+        <button class="btn btn-sm" type="button" id="ics">{{ICON:calendar}} <span class="hide-mobile">Agregar a mi calendario</span><span class="show-mobile">Calendario</span></button>
+        <button class="btn btn-sm" type="button" id="share">{{ICON:whatsapp}} <span>Compartir</span></button>
+        <button class="btn btn-sm btn-ghost hide-mobile" type="button" data-print>{{ICON:print}} <span>Imprimir</span></button>
+      </div>
+    </div>
+
+    <div id="pending" class="callout callout-warn mt-3 hide">{{ICON:alert}}<p></p></div>
+
+    <div class="summary-grid" id="stats"></div>
+
+    <ul class="legend">
+      <li><span class="sw sw-n"></span>Feriado nacional</li>
+      <li><span class="sw sw-p"></span>Día no laborable</li>
+      <li><span class="sw sw-t"></span>Descanso por decreto</li>
+      <li><span class="sw sw-o"></span>No obligatorio o en evaluación</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <h2>Fines de semana largos</h2>
+    <p class="muted" id="longs-lead">Bloques de tres días o más, y puentes que puedes aprovechar con un día libre.</p>
+    <div class="longs" id="longs"></div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <h2>Mes a mes</h2>
+    <div class="months" id="months"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap two-col">
+    <div class="prose">
+      <h2>Cómo funcionan los feriados en <span data-v="country">Perú</span></h2>
+      <p id="rule"></p>
+      <p id="public-note"></p>
+      <h3>Base legal</h3>
+      <p id="base"></p>
+      <h2>Preguntas frecuentes</h2>
+      {{FAQ}}
+    </div>
+    <aside>
+      <div class="aside-card aside-sticky">
+        <h3>Fuentes</h3>
+        <ul id="sources"></ul>
+        <hr style="margin:16px 0">
+        <h3>También te puede servir</h3>
+        <ul>
+          <li><a href="{{BASE}}feriados/comparar/">Comparar feriados entre países</a></li>
+          <li><a href="{{BASE}}feriado-trabajado/">Cuánto cobras si trabajas un feriado</a></li>
+          <li><a href="{{BASE}}gratificacion/">Calcular tu gratificación</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>

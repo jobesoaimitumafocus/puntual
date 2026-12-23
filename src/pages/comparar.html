@@ -1,0 +1,37 @@
+<!--META
+{ "path": "feriados/comparar/", "nav": "feriados", "script": "comparar.js", "crumbs": [["Feriados", "feriados/"]], "short": "Comparar países",
+  "title": "Comparar feriados 2027 entre países de Latinoamérica",
+  "description": "Compara los feriados 2027 de Perú, México, Colombia, Chile, Argentina, Ecuador y Bolivia: cuántos hay, cuántos caen en día de semana y qué fechas comparten." }
+-->
+<section class="page-head">
+  <div class="wrap">
+    {{CRUMBS}}
+    <h1>¿Quién descansa más en <span data-v="year">2027</span>?</h1>
+    <p class="lead">Compara los feriados de siete países. Útil si trabajas con equipos, clientes o proveedores en otros países.</p>
+    <div class="meta-line"><span class="tag tag-brand">{{ICON:check}} Revisado el {{UPDATED}}</span></div>
+  </div>
+</section>
+<section class="section-tight" style="padding-top:0">
+  <div class="wrap">
+    <div class="toolbar no-print">
+      <div class="seg" role="radiogroup" aria-label="Año">
+        <input type="radio" name="year" id="y2026" value="2026"><label for="y2026">2026</label>
+        <input type="radio" name="year" id="y2027" value="2027" checked><label for="y2027">2027</label>
+      </div>
+    </div>
+    <div class="table-wrap mt-3">
+      <table class="compare-table">
+        <thead><tr><th>País</th><th class="n">Feriados</th><th class="n">En día de semana</th><th class="n">Fines de semana largos</th><th>Próximo feriado</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <p class="hint mt-1">Feriados nacionales y descansos por decreto. No incluye días no laborables opcionales ni feriados regionales.</p>
+  </div>
+</section>
+<section class="section-tight">
+  <div class="wrap">
+    <h2>Mes a mes, todos los países</h2>
+    <p class="muted">Cuando una fecha es feriado en varios países, la verás agrupada.</p>
+    <div class="months" id="months"></div>
+  </div>
+</section>

@@ -1,0 +1,70 @@
+<!--META
+{ "path": "aguinaldo-argentina/", "nav": "beneficios", "script": "aguinaldo-argentina.js", "app": true,
+  "crumbs": [["Beneficios", "beneficios/"]], "short": "Aguinaldo Argentina",
+  "title": "Calcular aguinaldo (SAC) 2027 en Argentina",
+  "description": "Calcula tu aguinaldo o sueldo anual complementario (SAC) de junio o diciembre 2027 en Argentina: 50% de la mejor remuneración del semestre, completo o proporcional, bruto y neto.",
+  "faq": [
+    ["¿Cómo se calcula el aguinaldo?", "<p>Es el <strong>50% de la mejor remuneración mensual bruta</strong> del semestre. Si no trabajaste el semestre completo, se paga en proporción a los días trabajados.</p>"],
+    ["¿Cuándo se paga?", "<p>La primera cuota hasta el <strong>30 de junio</strong> y la segunda hasta el <strong>18 de diciembre</strong>. El empleador tiene además cuatro días hábiles de gracia.</p>"],
+    ["¿Tiene descuentos?", "<p>Sí: los mismos aportes que tu sueldo, en general un 17% (11% jubilación, 3% PAMI y 3% obra social). También puede tener retención de Ganancias y cuota sindical según tu convenio.</p>"],
+    ["¿Qué cuenta como mejor remuneración?", "<p>Todos los conceptos remunerativos del mes: básico, horas extras, comisiones, adicionales y premios. Las sumas no remunerativas no se incluyen, salvo que tu convenio diga lo contrario.</p>"]
+  ] }
+-->
+<section class="page-head">
+  <div class="wrap">
+    {{CRUMBS}}
+    <h1>¿Cuánto te toca de aguinaldo?</h1>
+    <p class="lead">Calcula tu sueldo anual complementario (SAC) de junio o diciembre de 2027 en Argentina, bruto y neto.</p>
+    <div class="meta-line"><span class="tag tag-brand">{{ICON:check}} Revisado el {{UPDATED}}</span><span class="tag">Argentina · Ley 23.041</span></div>
+  </div>
+</section>
+<section>
+  <div class="wrap tool-layout">
+    <form class="form-col" id="form" novalidate autocomplete="off">
+      <div class="panel">
+        <h2 class="panel-title"><span class="step-num">1</span>¿Qué cuota quieres calcular?</h2>
+        <div class="seg mt-2" role="radiogroup" aria-label="Semestre">
+          <input type="radio" name="sem" id="s1" value="1" checked><label for="s1">Junio 2027</label>
+          <input type="radio" name="sem" id="s2" value="2"><label for="s2">Diciembre 2027</label>
+        </div>
+      </div>
+      <div class="panel">
+        <h2 class="panel-title"><span class="step-num">2</span>Tu sueldo</h2>
+        <div class="field mt-2">
+          <label for="mejor">Mejor sueldo bruto mensual del semestre</label>
+          <div class="affix has-pre"><span class="pre">$</span><input class="input" id="mejor" name="mejor" inputmode="decimal" placeholder="Ej. 1.200.000" style="--pre-w:32px"></div>
+          <span class="hint">El mes en que más cobraste, antes de descuentos, con todos los conceptos remunerativos.</span>
+          <span class="error-msg">Escribe un monto válido.</span>
+        </div>
+        <div class="field">
+          <label for="ingreso">Fecha de ingreso</label>
+          <input class="input" type="date" id="ingreso" name="ingreso">
+          <span class="hint">Solo si entraste durante el semestre.</span>
+        </div>
+      </div>
+      <div class="btn-row show-mobile-flex"><button class="btn btn-primary btn-block" type="submit">Calcular aguinaldo</button></div>
+      <p class="mt-2"><button class="btn btn-ghost btn-sm" type="button" id="reset">{{ICON:refresh}} Borrar datos</button></p>
+    </form>
+    <div class="result-col">
+      {{RESULT}}
+      <div class="callout mt-2">{{ICON:info}}<p>Monto referencial. El neto no incluye Ganancias ni la cuota sindical.</p></div>
+    </div>
+  </div>
+</section>
+<section class="section-tight"><div class="wrap tool-layout" style="padding-bottom:0">{{STEPS}}</div></section>
+<section class="section">
+  <div class="wrap two-col">
+    <div class="prose">
+      <h2>Cómo se calcula el SAC</h2>
+      <div class="formula">SAC = mejor sueldo bruto del semestre × 50% × días trabajados ÷ días del semestre</div>
+      <p>En 2027 el primer semestre tiene 181 días y el segundo, 184.</p>
+      <h2>Base legal</h2>
+      <ul><li>Ley de Contrato de Trabajo, artículos 121 y 122.</li><li>Ley 23.041 y Decreto 1078/84.</li></ul>
+      <h2>Preguntas frecuentes</h2>
+      {{FAQ}}
+    </div>
+    <aside><div class="aside-card aside-sticky"><h3>Fuentes</h3><ul>
+      <li><a href="https://www.argentina.gob.ar/trabajo" target="_blank" rel="noopener">Ministerio de Capital Humano: Trabajo</a></li>
+    </ul><hr style="margin:16px 0"><h3>Otros países</h3><ul><li><a href="{{BASE}}beneficios/">Aguinaldo y prima en Latinoamérica</a></li></ul></div></aside>
+  </div>
+</section>

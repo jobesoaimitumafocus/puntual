@@ -1,0 +1,157 @@
+<!--META
+{ "path": "gratificacion/", "nav": "beneficios", "script": "gratificacion.js", "app": true,
+  "crumbs": [["Beneficios", "beneficios/"]], "short": "Gratificación",
+  "title": "Calcular gratificación 2027: julio y diciembre",
+  "description": "Calcula tu gratificación de julio o diciembre 2027 en Perú, completa o trunca, con la bonificación extraordinaria del 9%. Régimen general, pequeña empresa y trabajadores del hogar.",
+  "faq": [
+    ["¿Cuándo se paga la gratificación?", "<p>La de Fiestas Patrias se paga hasta el <strong>15 de julio</strong> y la de Navidad hasta el <strong>15 de diciembre</strong>. En 2027 caen jueves y miércoles.</p>"],
+    ["¿Qué pasa si no trabajé el semestre completo?", "<p>Recibes una parte: un sexto de tu remuneración por cada <strong>mes calendario completo</strong> trabajado. Si entraste el 15 de marzo, cuentan abril, mayo y junio: tres sextos. Necesitas al menos un mes completo.</p>"],
+    ["¿Me descuentan AFP u ONP de la gratificación?", "<p>No. La gratificación y la bonificación extraordinaria no pagan aportes a AFP, ONP ni EsSalud. Sí pueden tener retención de impuesto a la renta de quinta categoría si tus ingresos del año superan el mínimo no imponible.</p>"],
+    ["¿Qué es la bonificación extraordinaria?", "<p>Es un monto adicional igual al <strong>9%</strong> de tu gratificación, que corresponde al aporte de EsSalud que tu empleador ya no paga sobre ella. Si tu seguro de salud es una EPS, es <strong>6.75%</strong> (Ley 30334).</p>"],
+    ["¿La asignación familiar cuenta?", "<p>Sí. Si la recibes, forma parte de tu remuneración computable. Hoy equivale a S/ 123, el 10% de la remuneración mínima vital de S/ 1,230. Cuando la mínima suba a S/ 1,300 en 2027, será S/ 130.</p>"],
+    ["¿Cuentan las horas extras y las comisiones?", "<p>Sí, si las recibiste con regularidad: al menos en tres de los seis meses del semestre. En ese caso se suma su promedio a tu remuneración.</p>"],
+    ["Trabajo en una microempresa, ¿me toca?", "<p>Si la empresa está inscrita en el REMYPE como microempresa, no corresponde gratificación. En pequeña empresa recibes media remuneración en julio y media en diciembre. Si tu empleador no está inscrito en el REMYPE, te corresponde el régimen general completo.</p>"]
+  ] }
+-->
+<section class="page-head">
+  <div class="wrap">
+    {{CRUMBS}}
+    <h1>¿Cuánto te toca de gratificación?</h1>
+    <p class="lead">Calcula tu gratificación de julio o diciembre de 2027, completa o proporcional, con la bonificación extraordinaria incluida.</p>
+    <div class="meta-line"><span class="tag tag-brand">{{ICON:check}} Revisado el {{UPDATED}}</span><span class="tag">Perú · Ley 27735</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap tool-layout">
+    <form class="form-col" id="form" novalidate autocomplete="off">
+      <div class="panel">
+        <h2 class="panel-title"><span class="step-num">1</span>¿Qué gratificación quieres calcular?</h2>
+        <div class="seg mt-2" role="radiogroup" aria-label="Periodo">
+          <input type="radio" name="periodo" id="p-jul" value="julio" checked><label for="p-jul">Julio 2027</label>
+          <input type="radio" name="periodo" id="p-dic" value="diciembre"><label for="p-dic">Diciembre 2027</label>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel-title"><span class="step-num">2</span>Tu sueldo</h2>
+        <p class="panel-sub">El monto bruto que figura en tu boleta, antes de descuentos.</p>
+        <div class="field">
+          <label for="basico">Sueldo básico mensual</label>
+          <div class="affix has-pre"><span class="pre">S/</span><input class="input" id="basico" name="basico" inputmode="decimal" placeholder="Ej. 2,500" required></div>
+          <span class="error-msg">Escribe tu sueldo, por ejemplo 2500.</span>
+        </div>
+        <label class="switch"><span><span class="t">Recibo asignación familiar</span><span class="d" data-af>S/ 123 al mes, si tienes hijos menores de 18 años o que estudian.</span></span><input type="checkbox" name="asignacion" id="asignacion"></label>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel-title"><span class="step-num">3</span>Tu situación</h2>
+        <p class="panel-sub">Si trabajaste todo el semestre en el régimen general, no necesitas cambiar nada.</p>
+        <div class="field">
+          <label for="regimen">Régimen laboral</label>
+          <select class="select" id="regimen" name="regimen">
+            <option value="general">Régimen general</option>
+            <option value="pequena">Pequeña empresa (REMYPE)</option>
+            <option value="micro">Microempresa (REMYPE)</option>
+            <option value="hogar">Trabajadora o trabajador del hogar</option>
+            <option value="agrario">Régimen agrario</option>
+          </select>
+          <span class="hint" id="regimen-hint">El más común: empresas medianas y grandes, y cualquier empresa no inscrita en el REMYPE.</span>
+        </div>
+        <div class="field">
+          <span class="label" id="seguro-l">Seguro de salud</span>
+          <div class="seg" role="radiogroup" aria-labelledby="seguro-l">
+            <input type="radio" name="seguro" id="s-ess" value="essalud" checked><label for="s-ess">EsSalud</label>
+            <input type="radio" name="seguro" id="s-eps" value="eps"><label for="s-eps">EPS</label>
+          </div>
+        </div>
+        <details class="disclosure">
+          <summary>Entré a trabajar este semestre o tengo pagos variables {{ICON:chevron-down}}</summary>
+          <div class="disclosure-body">
+            <div class="field">
+              <label for="ingreso">Fecha de ingreso</label>
+              <input class="input" type="date" id="ingreso" name="ingreso">
+              <span class="hint">Solo si empezaste después del inicio del semestre. Cuentan los meses calendario completos.</span>
+            </div>
+            <div class="field">
+              <label for="variables">Promedio mensual de horas extras, comisiones u otros</label>
+              <div class="affix has-pre"><span class="pre">S/</span><input class="input" id="variables" name="variables" inputmode="decimal" placeholder="0"></div>
+              <span class="hint">Solo si los recibiste en al menos 3 de los 6 meses del semestre.</span>
+              <span class="error-msg">Escribe un monto válido.</span>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="btn-row show-mobile-flex">
+        <button class="btn btn-primary btn-block" type="submit">Calcular gratificación</button>
+      </div>
+      <p class="mt-2"><button class="btn btn-ghost btn-sm" type="button" id="reset">{{ICON:refresh}} Borrar datos</button></p>
+    </form>
+
+    <div class="result-col">
+      {{RESULT}}
+      <div class="callout mt-2">{{ICON:info}}<p>Monto referencial y bruto. No reemplaza la liquidación de tu empleador. Valores vigentes: remuneración mínima S/ 1,230.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap tool-layout" style="padding-bottom:0">
+    {{STEPS}}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap two-col">
+    <div class="prose">
+      <h2>Qué es la gratificación</h2>
+      <p>Es un pago extra que reciben dos veces al año los trabajadores en planilla del sector privado: uno por <strong>Fiestas Patrias</strong> y otro por <strong>Navidad</strong>. Si trabajaste todo el semestre, equivale a un sueldo completo, más la bonificación extraordinaria.</p>
+      <div class="formula">Gratificación = remuneración computable × meses completos ÷ 6</div>
+      <div class="formula">Bonificación extraordinaria = gratificación × 9% (EsSalud) o 6.75% (EPS)</div>
+
+      <h2>Cuánto te toca según tu régimen</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Régimen</th><th>Gratificación</th></tr></thead>
+          <tbody>
+            <tr><td>General</td><td>Una remuneración en julio y otra en diciembre</td></tr>
+            <tr><td>Pequeña empresa (REMYPE)</td><td>Media remuneración en julio y media en diciembre</td></tr>
+            <tr><td>Microempresa (REMYPE)</td><td>No corresponde</td></tr>
+            <tr><td>Trabajadores del hogar</td><td>Una remuneración en julio y otra en diciembre</td></tr>
+            <tr><td>Agrario (Ley 31110)</td><td>16.66% de la remuneración básica, incluida por defecto en el pago diario</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Base legal</h2>
+      <ul>
+        <li>Ley 27735 y su reglamento, D. S. 005-2002-TR.</li>
+        <li>Ley 30334: bonificación extraordinaria e inafectación de aportes.</li>
+        <li>D. S. 013-2013-PRODUCE: régimen de micro y pequeña empresa.</li>
+        <li>Ley 31047 y D. S. 009-2021-TR: trabajadores del hogar.</li>
+        <li>D. S. 015-2026-TR: remuneración mínima vital de S/ 1,230.</li>
+      </ul>
+
+      <h2>Preguntas frecuentes</h2>
+      {{FAQ}}
+    </div>
+    <aside>
+      <div class="aside-card aside-sticky">
+        <h3>También te puede servir</h3>
+        <ul>
+          <li><a href="{{BASE}}cts/">Calcular tu CTS de mayo o noviembre</a></li>
+          <li><a href="{{BASE}}liquidacion/">Calcular tu liquidación</a></li>
+          <li><a href="{{BASE}}feriados/">Feriados 2027 en Perú</a></li>
+        </ul>
+        <hr style="margin:16px 0">
+        <h3>Fuentes</h3>
+        <ul>
+          <li><a href="https://elperuano.pe" target="_blank" rel="noopener">Diario Oficial El Peruano</a></li>
+          <li><a href="https://www.gob.pe/sunafil" target="_blank" rel="noopener">SUNAFIL</a></li>
+          <li><a href="https://www.gob.pe/mtpe" target="_blank" rel="noopener">Ministerio de Trabajo</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>

@@ -1,0 +1,66 @@
+<!--META
+{ "path": "aguinaldo-bolivia/", "nav": "beneficios", "script": "aguinaldo-bolivia.js", "app": true,
+  "crumbs": [["Beneficios", "beneficios/"]], "short": "Aguinaldo Bolivia",
+  "title": "Calcular aguinaldo de Navidad 2027 en Bolivia",
+  "description": "Calcula tu aguinaldo de Navidad 2027 en Bolivia: un sueldo con el promedio de septiembre a noviembre, completo o por duodécimas, sin descuentos.",
+  "faq": [
+    ["¿Cuánto es el aguinaldo?", "<p>Un sueldo completo, calculado con el <strong>promedio de lo ganado en septiembre, octubre y noviembre</strong>. No tiene descuentos de aportes ni de RC-IVA.</p>"],
+    ["¿Cuándo se paga?", "<p>Hasta el <strong>20 de diciembre</strong>.</p>"],
+    ["¿Me toca si trabajé menos de un año?", "<p>Sí, si trabajaste al menos <strong>tres meses</strong>. Recibes una duodécima del sueldo por cada mes y la parte proporcional por los días.</p>"],
+    ["¿Hay segundo aguinaldo?", "<p>El segundo aguinaldo «Esfuerzo por Bolivia» solo se paga si la economía creció más de 4.5% en el año. En 2025 y 2026 no se activó.</p>"]
+  ] }
+-->
+<section class="page-head">
+  <div class="wrap">
+    {{CRUMBS}}
+    <h1>¿Cuánto te toca de aguinaldo?</h1>
+    <p class="lead">Calcula tu aguinaldo de Navidad 2027 en Bolivia, completo o proporcional.</p>
+    <div class="meta-line"><span class="tag tag-brand">{{ICON:check}} Revisado el {{UPDATED}}</span><span class="tag">Bolivia</span></div>
+  </div>
+</section>
+<section>
+  <div class="wrap tool-layout">
+    <form class="form-col" id="form" novalidate autocomplete="off">
+      <div class="panel">
+        <h2 class="panel-title"><span class="step-num">1</span>Tu sueldo</h2>
+        <div class="field mt-2">
+          <label for="promedio">Sueldo promedio de septiembre a noviembre</label>
+          <div class="affix has-pre"><span class="pre">Bs</span><input class="input" id="promedio" name="promedio" inputmode="decimal" placeholder="Ej. 4.500" style="--pre-w:40px"></div>
+          <span class="hint">El total ganado de los tres meses, dividido entre tres. Si tu sueldo es fijo, escribe tu sueldo.</span>
+          <span class="error-msg">Escribe un monto válido.</span>
+        </div>
+      </div>
+      <div class="panel">
+        <h2 class="panel-title"><span class="step-num">2</span>Tu tiempo</h2>
+        <div class="field mt-2">
+          <label for="ingreso">Fecha de ingreso</label>
+          <input class="input" type="date" id="ingreso" name="ingreso">
+          <span class="hint">Solo si entraste en 2027.</span>
+        </div>
+      </div>
+      <div class="btn-row show-mobile-flex"><button class="btn btn-primary btn-block" type="submit">Calcular aguinaldo</button></div>
+      <p class="mt-2"><button class="btn btn-ghost btn-sm" type="button" id="reset">{{ICON:refresh}} Borrar datos</button></p>
+    </form>
+    <div class="result-col">
+      {{RESULT}}
+      <div class="callout mt-2">{{ICON:info}}<p>Salario mínimo nacional 2026: Bs 3.300 (D. S. 5516). Monto referencial.</p></div>
+    </div>
+  </div>
+</section>
+<section class="section-tight"><div class="wrap tool-layout" style="padding-bottom:0">{{STEPS}}</div></section>
+<section class="section">
+  <div class="wrap two-col">
+    <div class="prose">
+      <h2>Cómo se calcula</h2>
+      <div class="formula">Año completo: aguinaldo = promedio de septiembre a noviembre</div>
+      <div class="formula">Menos de un año: promedio ÷ 12 × meses + promedio ÷ 360 × días</div>
+      <h2>Base legal</h2>
+      <ul><li>Ley de 22 de diciembre de 1944 y D. S. 229 de 1944.</li><li>D. S. 1802 de 2013 (segundo aguinaldo).</li></ul>
+      <h2>Preguntas frecuentes</h2>
+      {{FAQ}}
+    </div>
+    <aside><div class="aside-card aside-sticky"><h3>Fuentes</h3><ul>
+      <li><a href="https://www.mintrabajo.gob.bo" target="_blank" rel="noopener">Ministerio de Trabajo</a></li>
+    </ul><hr style="margin:16px 0"><h3>Otros países</h3><ul><li><a href="{{BASE}}beneficios/">Aguinaldo y prima en Latinoamérica</a></li></ul></div></aside>
+  </div>
+</section>

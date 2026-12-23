@@ -1,0 +1,139 @@
+<!--META
+{ "path": "liquidacion/", "nav": "beneficios", "script": "liquidacion.js", "app": true,
+  "crumbs": [["Beneficios", "beneficios/"]], "short": "Liquidación",
+  "title": "Calcular liquidación en Perú: beneficios sociales truncos",
+  "description": "Calcula tu liquidación al dejar un trabajo en Perú: CTS trunca, gratificación trunca con bonificación, vacaciones truncas y pendientes. Paso a paso y con la ley vigente.",
+  "faq": [
+    ["¿Qué incluye la liquidación?", "<p>Los beneficios que tenías ganados y aún no se te pagaron: la <strong>CTS trunca</strong> (desde el último depósito), la <strong>gratificación trunca</strong> con su bonificación, las <strong>vacaciones truncas</strong> del año en curso y, si las tienes, las <strong>vacaciones pendientes</strong> de años anteriores. También el sueldo de los días trabajados del último mes.</p>"],
+    ["¿En cuánto tiempo me deben pagar?", "<p>Dentro de las <strong>48 horas</strong> siguientes al término del vínculo laboral. Si no te pagan, puedes acudir a SUNAFIL.</p>"],
+    ["¿Me toca liquidación si renuncio?", "<p>Sí. Los beneficios truncos se pagan sin importar el motivo del cese: renuncia, fin de contrato o despido. Lo único que depende del motivo es la indemnización por despido arbitrario, que esta calculadora no incluye.</p>"],
+    ["¿Qué son las vacaciones pendientes?", "<p>Son días de vacaciones de años anteriores que ya ganaste y no tomaste. Se pagan a razón de un día de remuneración por cada día. Si llevaban más de un año vencidas, además puede corresponder una indemnización vacacional.</p>"],
+    ["¿Tiene descuentos?", "<p>La CTS y la gratificación no tienen aportes. Las vacaciones truncas y pendientes sí son remunerativas: se descuenta AFP u ONP, y pueden tener retención de renta de quinta categoría.</p>"]
+  ] }
+-->
+<section class="page-head">
+  <div class="wrap">
+    {{CRUMBS}}
+    <h1>¿Cuánto te deben pagar al dejar tu trabajo?</h1>
+    <p class="lead">Calcula tu liquidación de beneficios sociales: CTS, gratificación y vacaciones truncas, con su detalle.</p>
+    <div class="meta-line"><span class="tag tag-brand">{{ICON:check}} Revisado el {{UPDATED}}</span><span class="tag">Perú</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap tool-layout">
+    <form class="form-col" id="form" novalidate autocomplete="off">
+      <div class="panel">
+        <h2 class="panel-title"><span class="step-num">1</span>Tus fechas</h2>
+        <div class="fields-2 mt-2">
+          <div class="field">
+            <label for="ingreso">Fecha de ingreso</label>
+            <input class="input" type="date" id="ingreso" name="ingreso" required>
+            <span class="error-msg">Escribe tu fecha de ingreso.</span>
+          </div>
+          <div class="field">
+            <label for="cese">Último día de trabajo</label>
+            <input class="input" type="date" id="cese" name="cese" required>
+            <span class="error-msg">Debe ser posterior a tu ingreso.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel-title"><span class="step-num">2</span>Tu sueldo</h2>
+        <div class="field mt-2">
+          <label for="basico">Sueldo básico mensual</label>
+          <div class="affix has-pre"><span class="pre">S/</span><input class="input" id="basico" name="basico" inputmode="decimal" placeholder="Ej. 2,500" required></div>
+          <span class="error-msg">Escribe tu sueldo, por ejemplo 2500.</span>
+        </div>
+        <label class="switch"><span><span class="t">Recibo asignación familiar</span><span class="d" data-af>S/ 123 al mes.</span></span><input type="checkbox" name="asignacion" id="asignacion"></label>
+        <details class="disclosure">
+          <summary>Tengo pagos variables {{ICON:chevron-down}}</summary>
+          <div class="disclosure-body">
+            <div class="field">
+              <label for="variables">Promedio mensual de horas extras, comisiones u otros</label>
+              <div class="affix has-pre"><span class="pre">S/</span><input class="input" id="variables" name="variables" inputmode="decimal" placeholder="0"></div>
+              <span class="error-msg">Escribe un monto válido.</span>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel-title"><span class="step-num">3</span>Tu situación</h2>
+        <div class="field mt-2">
+          <label for="regimen">Régimen laboral</label>
+          <select class="select" id="regimen" name="regimen">
+            <option value="general">Régimen general</option>
+            <option value="pequena">Pequeña empresa (REMYPE)</option>
+            <option value="micro">Microempresa (REMYPE)</option>
+            <option value="hogar">Trabajadora o trabajador del hogar</option>
+          </select>
+        </div>
+        <div class="field">
+          <span class="label" id="seguro-l">Seguro de salud</span>
+          <div class="seg" role="radiogroup" aria-labelledby="seguro-l">
+            <input type="radio" name="seguro" id="s-ess" value="essalud" checked><label for="s-ess">EsSalud</label>
+            <input type="radio" name="seguro" id="s-eps" value="eps"><label for="s-eps">EPS</label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="vacp">Días de vacaciones pendientes de años anteriores</label>
+          <input class="input" id="vacp" name="vacp" inputmode="numeric" placeholder="0">
+          <span class="hint">Días que ganaste y no tomaste. Si no tienes, déjalo vacío.</span>
+          <span class="error-msg">Escribe un número de días entre 0 y 120.</span>
+        </div>
+      </div>
+
+      <div class="btn-row show-mobile-flex"><button class="btn btn-primary btn-block" type="submit">Calcular liquidación</button></div>
+      <p class="mt-2"><button class="btn btn-ghost btn-sm" type="button" id="reset">{{ICON:refresh}} Borrar datos</button></p>
+    </form>
+
+    <div class="result-col">
+      {{RESULT}}
+      <div class="callout mt-2">{{ICON:info}}<p>Monto referencial y bruto. No incluye el sueldo de los últimos días trabajados, la indemnización por despido arbitrario ni la CTS que ya te depositaron.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap tool-layout" style="padding-bottom:0">{{STEPS}}</div>
+</section>
+
+<section class="section">
+  <div class="wrap two-col">
+    <div class="prose">
+      <h2>Cómo se calcula cada concepto</h2>
+      <h3>CTS trunca</h3>
+      <p>Desde el inicio del periodo de CTS en curso (1 de mayo o 1 de noviembre) hasta tu último día. Incluye un sexto de la gratificación de ese periodo, si ya la cobraste.</p>
+      <div class="formula">(remuneración + 1/6 de gratificación) ÷ 12 × meses + ÷ 360 × días</div>
+      <h3>Gratificación trunca</h3>
+      <p>Un sexto de tu remuneración por cada mes calendario completo del semestre en curso, más la bonificación extraordinaria.</p>
+      <div class="formula">remuneración ÷ 6 × meses completos + 9% (o 6.75% con EPS)</div>
+      <h3>Vacaciones truncas</h3>
+      <p>Por el tiempo trabajado desde tu último aniversario de ingreso. Se necesita al menos un mes de servicio. En micro y pequeña empresa son 15 días al año, la mitad.</p>
+      <div class="formula">remuneración ÷ 12 × meses + remuneración ÷ 360 × días</div>
+      <h2>Base legal</h2>
+      <ul>
+        <li>D. Leg. 713 (vacaciones) y su reglamento D. S. 012-92-TR.</li>
+        <li>TUO del D. Leg. 650, D. S. 001-97-TR (CTS).</li>
+        <li>Ley 27735 y Ley 30334 (gratificación y bonificación).</li>
+        <li>D. S. 013-2013-PRODUCE (micro y pequeña empresa).</li>
+      </ul>
+      <h2>Preguntas frecuentes</h2>
+      {{FAQ}}
+    </div>
+    <aside>
+      <div class="aside-card aside-sticky">
+        <h3>También te puede servir</h3>
+        <ul>
+          <li><a href="{{BASE}}cts/">Calcular tu CTS</a></li>
+          <li><a href="{{BASE}}gratificacion/">Calcular tu gratificación</a></li>
+        </ul>
+        <hr style="margin:16px 0">
+        <h3>¿No te pagan?</h3>
+        <ul><li>Puedes presentar una denuncia en <a href="https://www.gob.pe/sunafil" target="_blank" rel="noopener">SUNAFIL</a>. Guarda tus boletas y tu carta de renuncia o de cese.</li></ul>
+      </div>
+    </aside>
+  </div>
+</section>

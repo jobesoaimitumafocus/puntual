@@ -1,0 +1,93 @@
+<!--META
+{ "path": "mensualidades/", "nav": "mensualidades", "script": "mensualidades.js", "app": true, "crumbs": [], "short": "Mensualidades",
+  "title": "Cuánto cuesta la universidad: proyecta las pensiones de tus hijos",
+  "description": "Calcula cuánto costará toda la carrera universitaria de tus hijos, año por año, con aumentos de pensión, matrículas y otros gastos. Crea recordatorios de pago en tu calendario.",
+  "faq": [
+    ["¿De dónde saco el monto de la pensión?", "<p>De la boleta o del portal de pagos de la universidad o instituto. Si aún no empieza, revisa la escala de pensiones que la institución publica cada año.</p>"],
+    ["¿Qué aumento anual debo poner?", "<p>Muchas instituciones suben sus pensiones cada año. Si no sabes cuánto, un 5% es una referencia prudente; revisa los aumentos de los últimos años en tu institución.</p>"],
+    ["¿Qué son las cuotas por ciclo?", "<p>La cantidad de pagos de pensión que haces en cada ciclo o semestre. En muchas universidades son cinco por ciclo; en otras, seis o un pago mensual todo el año.</p>"],
+    ["¿Mis datos se guardan?", "<p>Sí, pero solo en este teléfono o computadora, para que no tengas que escribirlos de nuevo. No se envían a ningún lado. Puedes borrarlos con «Borrar datos».</p>"]
+  ] }
+-->
+<section class="page-head">
+  <div class="wrap">
+    {{CRUMBS}}
+    <h1>¿Cuánto costará la carrera de tus hijos?</h1>
+    <p class="lead">Proyecta pensiones, matrículas y gastos año por año, para cada hijo, y agrega los pagos a tu calendario.</p>
+    <div class="meta-line"><span class="tag">{{ICON:lock}} Tus datos se quedan en este dispositivo</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap tool-layout">
+    <div class="form-col">
+      <div class="panel">
+        <div class="fields-2">
+          <div class="field">
+            <label for="moneda">Moneda</label>
+            <select class="select" id="moneda">
+              <option value="PEN">Soles (S/)</option><option value="MXN">Pesos mexicanos ($)</option><option value="COP">Pesos colombianos ($)</option>
+              <option value="CLP">Pesos chilenos ($)</option><option value="ARS">Pesos argentinos ($)</option><option value="USD">Dólares (US$)</option><option value="BOB">Bolivianos (Bs)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="aumento">Aumento anual estimado</label>
+            <div class="affix has-post"><input class="input" id="aumento" inputmode="decimal" value="5"><span class="post">%</span></div>
+          </div>
+        </div>
+      </div>
+      <div id="kids" class="mt-2"></div>
+      <button class="btn add-btn" type="button" id="add-kid">{{ICON:plus}} Agregar otro hijo</button>
+      <div class="btn-row show-mobile-flex"><button class="btn btn-primary btn-block" type="button" id="go">Ver el costo total</button></div>
+      <p class="mt-2"><button class="btn btn-ghost btn-sm" type="button" id="reset">{{ICON:refresh}} Borrar datos</button></p>
+    </div>
+    <div class="result-col">
+      {{RESULT}}
+      <button class="btn btn-block mt-2" type="button" id="ics">{{ICON:bell}} Recordatorios de pago en mi calendario</button>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap tool-layout" style="padding-bottom:0">
+    <div class="panel">
+      <h2 class="panel-title">Año por año</h2>
+      <p class="panel-sub">Lo que pagarás cada año calendario, sumando a todos tus hijos.</p>
+      <div class="bars" id="bars"></div>
+      <div class="table-wrap mt-3"><table><thead><tr><th>Año</th><th class="n">Pensiones</th><th class="n">Matrículas</th><th class="n">Otros</th><th class="n">Total</th></tr></thead><tbody id="tbody"></tbody><tfoot id="tfoot"></tfoot></table></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap wrap-narrow prose">
+    <h2>Cómo usar esta herramienta</h2>
+    <ol>
+      <li>Escribe la pensión mensual, la matrícula y la duración de la carrera de cada hijo.</li>
+      <li>Ajusta el aumento anual que esperas. La proyección lo aplica desde el segundo año.</li>
+      <li>Revisa el total y el promedio mensual: es lo que conviene separar cada mes desde hoy.</li>
+      <li>Agrega los pagos a tu calendario para recibir un aviso tres días antes.</li>
+    </ol>
+    <h2>Preguntas frecuentes</h2>
+    {{FAQ}}
+  </div>
+</section>
+
+<template id="kid-tpl">
+  <div class="kid">
+    <div class="kid-head">
+      <label class="sr-only">Nombre</label>
+      <input class="input" data-k="nombre" placeholder="Nombre de tu hijo o hija">
+      <button class="icon-btn" type="button" data-remove aria-label="Quitar">{{ICON:trash}}</button>
+    </div>
+    <div class="fields-2">
+      <div class="field"><label>Pensión mensual</label><div class="affix has-pre"><span class="pre" data-sym>S/</span><input class="input" data-k="cuota" inputmode="decimal" placeholder="Ej. 1,200"></div></div>
+      <div class="field"><label>Cuotas por ciclo</label><input class="input" data-k="cuotasPorCiclo" inputmode="numeric" value="5"></div>
+      <div class="field"><label>Matrícula por ciclo</label><div class="affix has-pre"><span class="pre" data-sym>S/</span><input class="input" data-k="matricula" inputmode="decimal" placeholder="0"></div></div>
+      <div class="field"><label>Ciclos de la carrera</label><input class="input" data-k="ciclos" inputmode="numeric" value="10"><span class="hint">10 ciclos = 5 años, con 2 ciclos por año.</span></div>
+      <div class="field"><label>Año en que empieza</label><input class="input" data-k="inicioYear" inputmode="numeric" value="2027"></div>
+      <div class="field"><label>Otros gastos al año</label><div class="affix has-pre"><span class="pre" data-sym>S/</span><input class="input" data-k="otrosAnual" inputmode="decimal" placeholder="Libros, materiales…"></div></div>
+      <div class="field"><label>Día de pago de la pensión</label><input class="input" data-k="dia" inputmode="numeric" value="5"><span class="hint">Para los recordatorios.</span></div>
+    </div>
+  </div>
+</template>

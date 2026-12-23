@@ -1,0 +1,16 @@
+{
+  "name": "Puntual",
+  "short_name": "Puntual",
+  "description": "Feriados, gratificación, CTS, aguinaldo y más.",
+  "lang": "es-419",
+  "start_url": "/puntual/",
+  "scope": "/puntual/",
+  "display": "standalone",
+  "background_color": "#f8f8f5",
+  "theme_color": "#0f7a5f",
+  "icons": [
+    { "src": "/puntual/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/puntual/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/puntual/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

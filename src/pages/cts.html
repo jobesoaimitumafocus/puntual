@@ -1,0 +1,136 @@
+<!--META
+{ "path": "cts/", "nav": "beneficios", "script": "cts.js", "app": true,
+  "crumbs": [["Beneficios", "beneficios/"]], "short": "CTS",
+  "title": "Calcular CTS 2027: depósito de mayo y noviembre",
+  "description": "Calcula tu CTS de mayo o noviembre 2027 en Perú, completa o proporcional, con el sexto de la gratificación. Régimen general, pequeña empresa y trabajadores del hogar.",
+  "faq": [
+    ["¿Cuándo se deposita la CTS?", "<p>Dos veces al año: hasta el <strong>15 de mayo</strong> (por el periodo de noviembre a abril) y hasta el <strong>15 de noviembre</strong> (por mayo a octubre). En 2027, el 15 de mayo cae sábado: lo más seguro es que tu empleador deposite antes.</p>"],
+    ["¿Cómo se calcula la CTS?", "<p>Se suma tu remuneración computable y un sexto de la gratificación que recibiste en el periodo. Por cada mes completo trabajado te toca un doceavo de ese monto, y por cada día, un trescientos sesentavo.</p>"],
+    ["¿Qué gratificación se usa?", "<p>Para el depósito de mayo, la de diciembre del año anterior. Para el de noviembre, la de julio del mismo año. La bonificación extraordinaria del 9% no se incluye.</p>"],
+    ["¿Puedo retirar mi CTS?", "<p>La Ley 32322 permitió retirar el 100% hasta el 31 de diciembre de 2026. Desde 2027 cambian las reglas de retiro: consulta en tu banco o caja cuánto puedes retirar de tu cuenta.</p>"],
+    ["¿Me toca CTS si trabajo en una pequeña empresa?", "<p>Sí, pero la mitad: 15 remuneraciones diarias por año, si tu empleador está inscrito en el REMYPE como pequeña empresa. En microempresa no corresponde CTS. Si tu empleador no está inscrito en el REMYPE, te toca la CTS completa.</p>"],
+    ["¿Qué pasa si mi empleador no deposita?", "<p>Puede ser multado por SUNAFIL, y el monto no depositado genera intereses a tu favor. Si no ves el depósito en tu cuenta, pide la constancia de depósito a tu empleador y, si no responde, puedes presentar una denuncia ante SUNAFIL.</p>"]
+  ] }
+-->
+<section class="page-head">
+  <div class="wrap">
+    {{CRUMBS}}
+    <h1>¿Cuánto te depositan de CTS?</h1>
+    <p class="lead">Calcula tu compensación por tiempo de servicios de mayo o noviembre de 2027, completa o proporcional.</p>
+    <div class="meta-line"><span class="tag tag-brand">{{ICON:check}} Revisado el {{UPDATED}}</span><span class="tag">Perú · D. S. 001-97-TR</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap tool-layout">
+    <form class="form-col" id="form" novalidate autocomplete="off">
+      <div class="panel">
+        <h2 class="panel-title"><span class="step-num">1</span>¿Qué depósito quieres calcular?</h2>
+        <div class="choices mt-2">
+          <div class="choice"><input type="radio" name="deposito" id="d-may" value="mayo" checked><label for="d-may"><span class="t">Mayo 2027</span><span class="d">Periodo de noviembre 2026 a abril 2027</span></label></div>
+          <div class="choice"><input type="radio" name="deposito" id="d-nov" value="noviembre"><label for="d-nov"><span class="t">Noviembre 2027</span><span class="d">Periodo de mayo a octubre 2027</span></label></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel-title"><span class="step-num">2</span>Tu sueldo</h2>
+        <p class="panel-sub">El monto bruto de tu boleta del último mes del periodo.</p>
+        <div class="field">
+          <label for="basico">Sueldo básico mensual</label>
+          <div class="affix has-pre"><span class="pre">S/</span><input class="input" id="basico" name="basico" inputmode="decimal" placeholder="Ej. 2,500" required></div>
+          <span class="error-msg">Escribe tu sueldo, por ejemplo 2500.</span>
+        </div>
+        <label class="switch"><span><span class="t">Recibo asignación familiar</span><span class="d" data-af>S/ 123 al mes.</span></span><input type="checkbox" name="asignacion" id="asignacion"></label>
+        <div class="field mt-2">
+          <label for="grati" data-grati-label>Gratificación que recibiste</label>
+          <div class="affix has-pre"><span class="pre">S/</span><input class="input" id="grati" name="grati" inputmode="decimal" placeholder="Se calcula sola"></div>
+          <span class="hint" data-grati-hint>Déjalo vacío y la calculamos con tu sueldo. Sin la bonificación del 9%.</span>
+          <span class="error-msg">Escribe un monto válido.</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel-title"><span class="step-num">3</span>Tu situación</h2>
+        <div class="field">
+          <label for="regimen">Régimen laboral</label>
+          <select class="select" id="regimen" name="regimen">
+            <option value="general">Régimen general</option>
+            <option value="pequena">Pequeña empresa (REMYPE)</option>
+            <option value="micro">Microempresa (REMYPE)</option>
+            <option value="hogar">Trabajadora o trabajador del hogar</option>
+            <option value="agrario">Régimen agrario</option>
+          </select>
+        </div>
+        <details class="disclosure">
+          <summary>Entré a trabajar en este periodo o tengo pagos variables {{ICON:chevron-down}}</summary>
+          <div class="disclosure-body">
+            <div class="field">
+              <label for="ingreso">Fecha de ingreso</label>
+              <input class="input" type="date" id="ingreso" name="ingreso">
+              <span class="hint">Solo si empezaste después del inicio del periodo. Aquí sí cuentan los días.</span>
+            </div>
+            <div class="field">
+              <label for="variables">Promedio mensual de horas extras, comisiones u otros</label>
+              <div class="affix has-pre"><span class="pre">S/</span><input class="input" id="variables" name="variables" inputmode="decimal" placeholder="0"></div>
+              <span class="hint">Solo si los recibiste al menos 3 veces en el periodo.</span>
+              <span class="error-msg">Escribe un monto válido.</span>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="btn-row show-mobile-flex"><button class="btn btn-primary btn-block" type="submit">Calcular CTS</button></div>
+      <p class="mt-2"><button class="btn btn-ghost btn-sm" type="button" id="reset">{{ICON:refresh}} Borrar datos</button></p>
+    </form>
+
+    <div class="result-col">
+      {{RESULT}}
+      <div class="callout callout-warn mt-2" id="saturday">{{ICON:alert}}<p>En 2027 el 15 de mayo cae <strong>sábado</strong>. Hay interpretaciones distintas sobre si el plazo pasa al lunes 17: lo más seguro es que el depósito llegue antes.</p></div>
+      <div class="callout mt-2">{{ICON:info}}<p>Monto referencial. No reemplaza la constancia de depósito de tu empleador.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap tool-layout" style="padding-bottom:0">{{STEPS}}</div>
+</section>
+
+<section class="section">
+  <div class="wrap two-col">
+    <div class="prose">
+      <h2>Qué es la CTS</h2>
+      <p>La compensación por tiempo de servicios es un ahorro que tu empleador deposita en tu cuenta CTS dos veces al año. Sirve como respaldo si te quedas sin trabajo.</p>
+      <div class="formula">Base = remuneración computable + 1/6 de la gratificación del periodo</div>
+      <div class="formula">CTS = base ÷ 12 × meses + base ÷ 360 × días</div>
+      <h2>Qué entra en la remuneración computable</h2>
+      <ul>
+        <li><strong>Sí entran:</strong> sueldo básico, asignación familiar, comisiones y horas extras habituales, alimentación principal.</li>
+        <li><strong>No entran:</strong> bonificación extraordinaria del 9%, movilidad, canasta navideña, escolaridad, bonos por cierre de pliego ni gratificaciones extraordinarias.</li>
+      </ul>
+      <h2>Base legal</h2>
+      <ul>
+        <li>TUO del D. Leg. 650, aprobado por D. S. 001-97-TR, y su reglamento D. S. 004-97-TR.</li>
+        <li>D. S. 013-2013-PRODUCE: micro y pequeña empresa.</li>
+        <li>Ley 31110: régimen agrario. Ley 31047: trabajadores del hogar.</li>
+        <li>Ley 32322: retiro de la CTS.</li>
+      </ul>
+      <h2>Preguntas frecuentes</h2>
+      {{FAQ}}
+    </div>
+    <aside>
+      <div class="aside-card aside-sticky">
+        <h3>También te puede servir</h3>
+        <ul>
+          <li><a href="{{BASE}}gratificacion/">Calcular tu gratificación</a></li>
+          <li><a href="{{BASE}}liquidacion/">Calcular tu liquidación</a></li>
+        </ul>
+        <hr style="margin:16px 0">
+        <h3>Fuentes</h3>
+        <ul>
+          <li><a href="https://elperuano.pe" target="_blank" rel="noopener">Diario Oficial El Peruano</a></li>
+          <li><a href="https://www.gob.pe/sunafil" target="_blank" rel="noopener">SUNAFIL</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>

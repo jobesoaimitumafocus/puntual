@@ -1,0 +1,80 @@
+<!--META
+{ "path": "decimos-ecuador/", "nav": "beneficios", "script": "decimos-ecuador.js", "app": true,
+  "crumbs": [["Beneficios", "beneficios/"]], "short": "Décimos Ecuador",
+  "title": "Calcular décimo tercero y décimo cuarto 2027 en Ecuador",
+  "description": "Calcula tu décimo tercer sueldo y tu décimo cuarto sueldo 2027 en Ecuador, completos o proporcionales, con el salario básico unificado de USD 500.",
+  "faq": [
+    ["¿Qué es el décimo tercero?", "<p>Es la doceava parte de todo lo que ganaste del <strong>1 de diciembre al 30 de noviembre</strong>. Se paga hasta el <strong>24 de diciembre</strong>, o cada mes si lo pediste por escrito.</p>"],
+    ["¿Qué es el décimo cuarto?", "<p>Es un salario básico unificado al año: <strong>USD 500</strong> en 2027. En la Sierra y la Amazonía se paga hasta el 15 de agosto; en la Costa y Galápagos, hasta el 15 de marzo.</p>"],
+    ["¿Tienen descuentos?", "<p>No. Los décimos no pagan aportes al IESS ni impuesto a la renta.</p>"],
+    ["¿Puedo recibirlos cada mes?", "<p>Sí. Puedes pedir por escrito a tu empleador que te los pague mensualizados, junto con tu sueldo.</p>"]
+  ] }
+-->
+<section class="page-head">
+  <div class="wrap">
+    {{CRUMBS}}
+    <h1>¿Cuánto te toca de décimos?</h1>
+    <p class="lead">Calcula tu décimo tercero y tu décimo cuarto sueldo en Ecuador, completos o proporcionales.</p>
+    <div class="meta-line"><span class="tag tag-brand">{{ICON:check}} Revisado el {{UPDATED}}</span><span class="tag">Ecuador · Código del Trabajo</span></div>
+  </div>
+</section>
+<section>
+  <div class="wrap tool-layout">
+    <form class="form-col" id="form" novalidate autocomplete="off">
+      <div class="panel">
+        <h2 class="panel-title"><span class="step-num">1</span>¿Qué décimo quieres calcular?</h2>
+        <div class="seg mt-2" role="radiogroup" aria-label="Décimo">
+          <input type="radio" name="tipo" id="t13" value="13" checked><label for="t13">Décimo tercero</label>
+          <input type="radio" name="tipo" id="t14" value="14"><label for="t14">Décimo cuarto</label>
+        </div>
+      </div>
+      <div class="panel" data-only="13">
+        <h2 class="panel-title"><span class="step-num">2</span>Tus ingresos</h2>
+        <div class="field mt-2">
+          <label for="mensual">Ingreso mensual promedio</label>
+          <div class="affix has-pre"><span class="pre">US$</span><input class="input" id="mensual" name="mensual" inputmode="decimal" placeholder="Ej. 800" style="--pre-w:52px"></div>
+          <span class="hint">Sueldo más horas extras y comisiones. Sin viáticos ni utilidades.</span>
+          <span class="error-msg">Escribe un monto válido.</span>
+        </div>
+      </div>
+      <div class="panel" data-only="14">
+        <h2 class="panel-title"><span class="step-num">2</span>Tu región</h2>
+        <div class="choices mt-2">
+          <div class="choice"><input type="radio" name="region" id="r-s" value="sierra" checked><label for="r-s"><span class="t">Sierra y Amazonía</span><span class="d">Periodo agosto 2026 – julio 2027 · se paga hasta el 15 de agosto</span></label></div>
+          <div class="choice"><input type="radio" name="region" id="r-c" value="costa"><label for="r-c"><span class="t">Costa y Galápagos</span><span class="d">Periodo marzo 2026 – febrero 2027 · se paga hasta el 15 de marzo</span></label></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2 class="panel-title"><span class="step-num">3</span>Tu tiempo</h2>
+        <div class="field mt-2">
+          <label for="ingreso">Fecha de ingreso</label>
+          <input class="input" type="date" id="ingreso" name="ingreso">
+          <span class="hint">Solo si entraste durante el periodo. Si no, calculamos el periodo completo.</span>
+        </div>
+      </div>
+      <div class="btn-row show-mobile-flex"><button class="btn btn-primary btn-block" type="submit">Calcular décimo</button></div>
+      <p class="mt-2"><button class="btn btn-ghost btn-sm" type="button" id="reset">{{ICON:refresh}} Borrar datos</button></p>
+    </form>
+    <div class="result-col">
+      {{RESULT}}
+      <div class="callout mt-2">{{ICON:info}}<p>Salario básico unificado 2027: USD 500 (Decreto Ejecutivo 538). Montos referenciales.</p></div>
+    </div>
+  </div>
+</section>
+<section class="section-tight"><div class="wrap tool-layout" style="padding-bottom:0">{{STEPS}}</div></section>
+<section class="section">
+  <div class="wrap two-col">
+    <div class="prose">
+      <h2>Cómo se calculan los décimos</h2>
+      <div class="formula">Décimo tercero = total ganado del 1 de diciembre al 30 de noviembre ÷ 12</div>
+      <div class="formula">Décimo cuarto = salario básico unificado × días trabajados en el periodo ÷ 360</div>
+      <h2>Base legal</h2>
+      <ul><li>Código del Trabajo, artículos 111 y 113.</li><li>Decreto Ejecutivo 538 de 2026 (salario básico unificado 2027).</li></ul>
+      <h2>Preguntas frecuentes</h2>
+      {{FAQ}}
+    </div>
+    <aside><div class="aside-card aside-sticky"><h3>Fuentes</h3><ul>
+      <li><a href="https://www.trabajo.gob.ec" target="_blank" rel="noopener">Ministerio del Trabajo</a></li>
+    </ul><hr style="margin:16px 0"><h3>Otros países</h3><ul><li><a href="{{BASE}}beneficios/">Aguinaldo y prima en Latinoamérica</a></li></ul></div></aside>
+  </div>
+</section>

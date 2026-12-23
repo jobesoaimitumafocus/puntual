@@ -1,0 +1,158 @@
+<!--META
+{ "path": "", "nav": "", "script": "home.js",
+  "title": "Puntual · Feriados 2027, gratificación, CTS y aguinaldo",
+  "og_title": "Puntual: tus fechas y tus pagos, claros",
+  "description": "Feriados 2027 de Perú y Latinoamérica, y calculadoras gratuitas de gratificación, CTS, liquidación, aguinaldo y prima. Con la ley vigente, sin registro y sin publicidad.",
+  "faq": [
+    ["¿Puntual es gratis?", "<p>Sí. Todas las herramientas son gratuitas, no necesitas crear una cuenta y no hay publicidad.</p>"],
+    ["¿Guardan mis datos?", "<p>No. Lo que escribes se queda en tu teléfono o computadora, para que no tengas que escribirlo de nuevo. No lo enviamos a ningún servidor. Puedes borrarlo cuando quieras con el botón «Borrar datos» de cada herramienta.</p>"],
+    ["¿Los montos son exactos?", "<p>Son montos referenciales calculados con la ley vigente y las reglas del régimen que elijas. Tu empleador puede tener conceptos que no conocemos, como bonos o descuentos. Si un monto no coincide, revisa tu boleta y consulta con tu empleador o con la autoridad de trabajo de tu país.</p>"],
+    ["¿Cada cuánto se actualiza?", "<p>Revisamos las normas cada vez que cambia un valor oficial, como la remuneración mínima o un nuevo feriado. Cada página muestra la fecha de su última revisión y las fuentes que usamos.</p>"],
+    ["¿Sirve para mi país?", "<p>El calendario de feriados cubre Perú, México, Colombia, Chile, Argentina, Ecuador y Bolivia. Las calculadoras de gratificación, CTS y liquidación son para Perú, y hay calculadoras propias para el aguinaldo de México, Argentina y Bolivia, la prima de Colombia y los décimos de Ecuador.</p>"]
+  ] }
+-->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow"><span class="dot"></span>Actualizado al {{UPDATED}}</p>
+      <h1>Tus fechas y tus pagos, claros.</h1>
+      <p class="lead">Feriados, gratificación, CTS, aguinaldo y más. Calcula en segundos, con la ley a la mano y sin dejar tus datos en ningún lado.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="{{BASE}}gratificacion/">Calcular mi gratificación {{ICON:arrow-right}}</a>
+        <a class="btn" href="{{BASE}}feriados/">Ver feriados 2027</a>
+      </div>
+      <ul class="hero-points">
+        <li>{{ICON:check}}Gratis y sin registro</li>
+        <li>{{ICON:check}}Sin publicidad</li>
+        <li>{{ICON:check}}Con la ley vigente</li>
+      </ul>
+    </div>
+    <div>
+      <div class="next-card" id="next-card" aria-live="polite">
+        <div class="next-card-top">
+          <span class="next-label">Próximo feriado</span>
+          <label class="sr-only" for="home-country">País</label>
+          <select class="select" id="home-country" style="width:auto;min-height:38px;font-size:.9rem;padding-left:12px">
+            <option value="PE">Perú</option><option value="MX">México</option><option value="CO">Colombia</option>
+            <option value="CL">Chile</option><option value="AR">Argentina</option><option value="EC">Ecuador</option><option value="BO">Bolivia</option>
+          </select>
+        </div>
+        <div class="next-date">
+          <div class="cal-chip"><span class="m" data-k="m">—</span><span class="d" data-k="d">—</span></div>
+          <div><div class="next-name" data-k="name">Cargando…</div><div class="next-sub" data-k="sub"></div></div>
+        </div>
+        <div class="countdown"><span class="n" data-k="n">—</span><span class="u" data-k="u"></span></div>
+        <div class="next-more" data-k="more"></div>
+        <a class="btn btn-sm btn-block mt-2" data-k="link" href="{{BASE}}feriados/">Ver el calendario completo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section band">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Todo lo que necesitas, en un solo lugar</h2>
+      <p>Cada herramienta resuelve una sola pregunta, te muestra el cálculo paso a paso y te dice qué norma lo respalda.</p>
+    </div>
+    <div class="tools">
+      <a class="tool" href="{{BASE}}feriados/">
+        <span class="tool-icon">{{ICON:calendar}}</span><span class="tool-arrow">{{ICON:arrow-right}}</span>
+        <h3>Feriados 2027</h3>
+        <p>Feriados, días no laborables y fines de semana largos, mes a mes.</p>
+        <span class="tool-meta"><span class="tag">7 países</span></span>
+      </a>
+      <a class="tool" href="{{BASE}}gratificacion/">
+        <span class="tool-icon">{{ICON:gift}}</span><span class="tool-arrow">{{ICON:arrow-right}}</span>
+        <h3>Gratificación</h3>
+        <p>Cuánto te toca en julio y diciembre, con la bonificación del 9%.</p>
+        <span class="tool-meta"><span class="tag">Perú</span></span>
+      </a>
+      <a class="tool" href="{{BASE}}cts/">
+        <span class="tool-icon">{{ICON:vault}}</span><span class="tool-arrow">{{ICON:arrow-right}}</span>
+        <h3>CTS</h3>
+        <p>Tu depósito de mayo o noviembre, completo o proporcional.</p>
+        <span class="tool-meta"><span class="tag">Perú</span></span>
+      </a>
+      <a class="tool" href="{{BASE}}liquidacion/">
+        <span class="tool-icon">{{ICON:briefcase}}</span><span class="tool-arrow">{{ICON:arrow-right}}</span>
+        <h3>Liquidación</h3>
+        <p>Lo que te deben pagar al dejar un trabajo: CTS, gratificación y vacaciones truncas.</p>
+        <span class="tool-meta"><span class="tag">Perú</span></span>
+      </a>
+      <a class="tool" href="{{BASE}}feriado-trabajado/">
+        <span class="tool-icon">{{ICON:clock}}</span><span class="tool-arrow">{{ICON:arrow-right}}</span>
+        <h3>Feriado trabajado</h3>
+        <p>Cuánto te deben pagar si trabajas un feriado sin descanso a cambio.</p>
+        <span class="tool-meta"><span class="tag">Perú</span></span>
+      </a>
+      <a class="tool" href="{{BASE}}beneficios/">
+        <span class="tool-icon">{{ICON:globe}}</span><span class="tool-arrow">{{ICON:arrow-right}}</span>
+        <h3>Aguinaldo y prima</h3>
+        <p>Aguinaldo de México, Argentina y Bolivia, prima de Colombia y décimos de Ecuador.</p>
+        <span class="tool-meta"><span class="tag">5 países</span></span>
+      </a>
+      <a class="tool" href="{{BASE}}feriados/comparar/">
+        <span class="tool-icon">{{ICON:scale}}</span><span class="tool-arrow">{{ICON:arrow-right}}</span>
+        <h3>Comparar feriados</h3>
+        <p>Qué país descansa más y qué fechas comparten. Útil para equipos en varios países.</p>
+        <span class="tool-meta"><span class="tag">7 países</span></span>
+      </a>
+      <a class="tool" href="{{BASE}}mensualidades/">
+        <span class="tool-icon">{{ICON:graduation}}</span><span class="tool-arrow">{{ICON:arrow-right}}</span>
+        <h3>Mensualidades universitarias</h3>
+        <p>Cuánto costará toda la carrera de tus hijos, año por año, y cuánto ahorrar.</p>
+        <span class="tool-meta"><span class="tag">Familia</span></span>
+      </a>
+      <a class="tool" href="{{BASE}}canastas/">
+        <span class="tool-icon">{{ICON:basket}}</span><span class="tool-arrow">{{ICON:arrow-right}}</span>
+        <h3>Cotizador de canastas</h3>
+        <p>Costo, precio de venta y ganancia real de tus canastas navideñas.</p>
+        <span class="tool-meta"><span class="tag">Negocio</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Fechas de pago en Perú, 2027</h2>
+      <p>Las cuatro fechas que todo trabajador en planilla debería tener en el calendario.</p>
+    </div>
+    <div class="paydates" id="paydates">
+      <a class="paydate" href="{{BASE}}cts/" data-date="2027-05-15" style="text-decoration:none">
+        <div class="when">Hasta el sábado 15 de mayo</div><div class="what">Depósito de CTS</div><div class="note">Periodo noviembre 2026 – abril 2027</div>
+      </a>
+      <a class="paydate" href="{{BASE}}gratificacion/" data-date="2027-07-15" style="text-decoration:none">
+        <div class="when">Hasta el jueves 15 de julio</div><div class="what">Gratificación de Fiestas Patrias</div><div class="note">Periodo enero – junio 2027</div>
+      </a>
+      <a class="paydate" href="{{BASE}}cts/" data-date="2027-11-15" style="text-decoration:none">
+        <div class="when">Hasta el lunes 15 de noviembre</div><div class="what">Depósito de CTS</div><div class="note">Periodo mayo – octubre 2027</div>
+      </a>
+      <a class="paydate" href="{{BASE}}gratificacion/" data-date="2027-12-15" style="text-decoration:none">
+        <div class="when">Hasta el miércoles 15 de diciembre</div><div class="what">Gratificación de Navidad</div><div class="note">Periodo julio – diciembre 2027</div>
+      </a>
+    </div>
+    <div class="btn-row mt-3">
+      <button class="btn btn-sm" type="button" id="paydates-ics">{{ICON:bell}} Agregar las 4 fechas a mi calendario</button>
+    </div>
+  </div>
+</section>
+
+<section class="section band">
+  <div class="wrap">
+    <div class="values">
+      <div class="value">{{ICON:book}}<h3>Con la ley en la mano</h3><p>Cada cálculo cita la norma que lo respalda y te muestra cada paso, para que puedas revisarlo tú mismo.</p></div>
+      <div class="value">{{ICON:lock}}<h3>Tus datos son tuyos</h3><p>No pedimos cuentas ni documentos. Lo que escribes se queda en tu teléfono y no se envía a ningún lado.</p></div>
+      <div class="value">{{ICON:check-circle}}<h3>Claro, sin letra chica</h3><p>El resultado primero y en grande. Luego el detalle, y un botón para compartirlo por WhatsApp.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap wrap-narrow">
+    <h2>Preguntas frecuentes</h2>
+    {{FAQ}}
+  </div>
+</section>

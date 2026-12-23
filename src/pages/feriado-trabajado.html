@@ -1,0 +1,81 @@
+<!--META
+{ "path": "feriado-trabajado/", "nav": "feriados", "script": "feriado-trabajado.js", "app": true,
+  "crumbs": [["Feriados", "feriados/"]], "short": "Feriado trabajado",
+  "title": "Pago por trabajar en feriado en Perú: calculadora",
+  "description": "Calcula cuánto te deben pagar si trabajas un feriado en Perú sin descanso sustitutorio: el día trabajado más el 100% de sobretasa. Con la norma vigente.",
+  "faq": [
+    ["¿Cuánto me pagan por trabajar un feriado?", "<p>Si trabajas un feriado y no te dan otro día de descanso a cambio, te deben pagar <strong>el día trabajado más un recargo del 100%</strong>. Como el feriado ya está incluido en tu sueldo mensual, en la práctica recibes el triple de un día normal.</p>"],
+    ["¿Y si me dan otro día de descanso?", "<p>Si tu empleador te da un descanso sustitutorio, ese día compensa el feriado y no corresponde pago adicional.</p>"],
+    ["¿Un día no laborable se paga igual?", "<p>No. Un día no laborable no es feriado: si lo trabajas, no hay recargo. Si te lo dieron libre, normalmente debes recuperar esas horas después.</p>"],
+    ["¿Qué pasa si el feriado cae en mi día de descanso?", "<p>Si el feriado coincide con tu día de descanso semanal, no corresponde un pago adicional, porque no trabajaste ese día.</p>"]
+  ] }
+-->
+<section class="page-head">
+  <div class="wrap">
+    {{CRUMBS}}
+    <h1>¿Cuánto te deben pagar por trabajar un feriado?</h1>
+    <p class="lead">Si trabajas un feriado sin descanso a cambio, te corresponde el día con un recargo del 100%. Calcula cuánto es en tu caso.</p>
+    <div class="meta-line"><span class="tag tag-brand">{{ICON:check}} Revisado el {{UPDATED}}</span><span class="tag">Perú · D. Leg. 713</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap tool-layout">
+    <form class="form-col" id="form" novalidate autocomplete="off">
+      <div class="panel">
+        <h2 class="panel-title"><span class="step-num">1</span>Tu sueldo</h2>
+        <div class="field mt-2">
+          <label for="sueldo">Sueldo mensual</label>
+          <div class="affix has-pre"><span class="pre">S/</span><input class="input" id="sueldo" name="sueldo" inputmode="decimal" placeholder="Ej. 1,800" required></div>
+          <span class="hint">Incluye la asignación familiar si la recibes.</span>
+          <span class="error-msg">Escribe tu sueldo, por ejemplo 1800.</span>
+        </div>
+      </div>
+      <div class="panel">
+        <h2 class="panel-title"><span class="step-num">2</span>Los feriados que trabajaste</h2>
+        <div class="field mt-2">
+          <label for="dias">¿Cuántos feriados trabajaste?</label>
+          <select class="select" id="dias" name="dias">
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+          </select>
+        </div>
+        <label class="switch"><span><span class="t">Me dieron otro día de descanso a cambio</span><span class="d">Descanso sustitutorio. Si lo tuviste, no corresponde pago adicional.</span></span><input type="checkbox" name="descanso" id="descanso"></label>
+      </div>
+      <div class="btn-row show-mobile-flex"><button class="btn btn-primary btn-block" type="submit">Calcular pago</button></div>
+      <p class="mt-2"><button class="btn btn-ghost btn-sm" type="button" id="reset">{{ICON:refresh}} Borrar datos</button></p>
+    </form>
+    <div class="result-col">
+      {{RESULT}}
+      <div class="callout mt-2">{{ICON:info}}<p>Un <strong>día no laborable</strong> no es feriado: si lo trabajas, no hay recargo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap tool-layout" style="padding-bottom:0">{{STEPS}}</div>
+</section>
+
+<section class="section">
+  <div class="wrap two-col">
+    <div class="prose">
+      <h2>Cómo se paga un feriado trabajado</h2>
+      <p>Tu sueldo mensual ya incluye el pago de los feriados, aunque no los trabajes. Si trabajas uno y no te dan otro día libre, tu empleador debe pagarte además el día trabajado con una sobretasa del 100%.</p>
+      <div class="formula">Pago adicional = (sueldo ÷ 30) × 2 por cada feriado trabajado</div>
+      <h2>Base legal</h2>
+      <ul>
+        <li>D. Leg. 713, artículo 9, y su reglamento, D. S. 012-92-TR.</li>
+      </ul>
+      <h2>Preguntas frecuentes</h2>
+      {{FAQ}}
+    </div>
+    <aside>
+      <div class="aside-card aside-sticky">
+        <h3>También te puede servir</h3>
+        <ul>
+          <li><a href="{{BASE}}feriados/">Feriados 2027 en Perú</a></li>
+          <li><a href="{{BASE}}gratificacion/">Calcular tu gratificación</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>

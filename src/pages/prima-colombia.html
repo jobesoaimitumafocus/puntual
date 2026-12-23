@@ -1,0 +1,75 @@
+<!--META
+{ "path": "prima-colombia/", "nav": "beneficios", "script": "prima-colombia.js", "app": true,
+  "crumbs": [["Beneficios", "beneficios/"]], "short": "Prima Colombia",
+  "title": "Calcular prima de servicios 2027 en Colombia",
+  "description": "Calcula tu prima de servicios de junio o diciembre 2027 en Colombia, con auxilio de transporte, y tus cesantías e intereses del año. Con el salario mínimo 2027.",
+  "faq": [
+    ["¿Cuándo se paga la prima?", "<p>En dos partes: hasta el <strong>30 de junio</strong> y hasta el <strong>20 de diciembre</strong>. Cada pago equivale a 15 días de salario si trabajaste el semestre completo.</p>"],
+    ["¿El auxilio de transporte se incluye?", "<p>Sí, si ganas hasta dos salarios mínimos. En 2027 el auxilio es de $294.254 y el tope de dos mínimos es $3.855.492.</p>"],
+    ["¿Quién no recibe prima?", "<p>Quienes tienen salario integral, porque ya incluye las prestaciones, y quienes trabajan por contrato de prestación de servicios. Las trabajadoras y los trabajadores domésticos sí la reciben.</p>"],
+    ["¿Qué son las cesantías?", "<p>Un mes de salario por año trabajado, que tu empleador consigna en tu fondo de cesantías hasta el <strong>14 de febrero</strong> del año siguiente. Sobre ellas te pagan un <strong>12% de intereses</strong> al año, directamente, hasta el 31 de enero.</p>"]
+  ] }
+-->
+<section class="page-head">
+  <div class="wrap">
+    {{CRUMBS}}
+    <h1>¿Cuánto te toca de prima?</h1>
+    <p class="lead">Calcula tu prima de servicios de junio o diciembre de 2027 en Colombia, y de paso tus cesantías e intereses del año.</p>
+    <div class="meta-line"><span class="tag tag-brand">{{ICON:check}} Revisado el {{UPDATED}}</span><span class="tag">Colombia · CST art. 306</span></div>
+  </div>
+</section>
+<section>
+  <div class="wrap tool-layout">
+    <form class="form-col" id="form" novalidate autocomplete="off">
+      <div class="panel">
+        <h2 class="panel-title"><span class="step-num">1</span>¿Qué prima quieres calcular?</h2>
+        <div class="seg mt-2" role="radiogroup" aria-label="Semestre">
+          <input type="radio" name="sem" id="s1" value="1" checked><label for="s1">Junio 2027</label>
+          <input type="radio" name="sem" id="s2" value="2"><label for="s2">Diciembre 2027</label>
+        </div>
+      </div>
+      <div class="panel">
+        <h2 class="panel-title"><span class="step-num">2</span>Tu salario</h2>
+        <div class="field mt-2">
+          <label for="salario">Salario mensual</label>
+          <div class="affix has-pre"><span class="pre">$</span><input class="input" id="salario" name="salario" inputmode="decimal" placeholder="Ej. 2.500.000" style="--pre-w:32px"></div>
+          <span class="hint" id="aux-hint">Si ganas hasta dos mínimos, sumamos el auxilio de transporte.</span>
+          <span class="error-msg">Escribe un monto válido.</span>
+        </div>
+        <div class="field">
+          <label for="ingreso">Fecha de ingreso</label>
+          <input class="input" type="date" id="ingreso" name="ingreso">
+          <span class="hint">Solo si entraste durante el semestre o el año.</span>
+        </div>
+      </div>
+      <div class="btn-row show-mobile-flex"><button class="btn btn-primary btn-block" type="submit">Calcular prima</button></div>
+      <p class="mt-2"><button class="btn btn-ghost btn-sm" type="button" id="reset">{{ICON:refresh}} Borrar datos</button></p>
+    </form>
+    <div class="result-col">
+      {{RESULT}}
+      <div class="panel mt-2" id="ces">
+        <h2 class="panel-title">Cesantías e intereses de 2027</h2>
+        <ul class="rows" id="ces-rows"><li><span>Escribe tu salario</span><span>—</span></li></ul>
+      </div>
+      <div class="callout callout-warn mt-2">{{ICON:alert}}<p>Valores 2027 del acuerdo tripartito del 15 de diciembre de 2026: salario mínimo $1.927.746 y auxilio de transporte $294.254. Aún falta el decreto.</p></div>
+    </div>
+  </div>
+</section>
+<section class="section-tight"><div class="wrap tool-layout" style="padding-bottom:0">{{STEPS}}</div></section>
+<section class="section">
+  <div class="wrap two-col">
+    <div class="prose">
+      <h2>Cómo se calcula la prima</h2>
+      <div class="formula">Prima = (salario + auxilio de transporte) × días trabajados en el semestre ÷ 360</div>
+      <div class="formula">Cesantías = (salario + auxilio) × días del año ÷ 360 · Intereses = cesantías × días × 12% ÷ 360</div>
+      <p>Se usan meses de 30 días: un semestre completo son 180 días y un año, 360.</p>
+      <h2>Base legal</h2>
+      <ul><li>Código Sustantivo del Trabajo, artículos 249 y 306.</li><li>Ley 50 de 1990 y Ley 52 de 1975.</li><li>Ley 1788 de 2016 (trabajo doméstico).</li></ul>
+      <h2>Preguntas frecuentes</h2>
+      {{FAQ}}
+    </div>
+    <aside><div class="aside-card aside-sticky"><h3>Fuentes</h3><ul>
+      <li><a href="https://www.mintrabajo.gov.co" target="_blank" rel="noopener">Ministerio del Trabajo</a></li>
+    </ul><hr style="margin:16px 0"><h3>Otros países</h3><ul><li><a href="{{BASE}}beneficios/">Aguinaldo y prima en Latinoamérica</a></li></ul></div></aside>
+  </div>
+</section>

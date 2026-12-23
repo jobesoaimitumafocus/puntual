@@ -1,0 +1,88 @@
+<!--META
+{ "path": "aguinaldo-mexico/", "nav": "beneficios", "script": "aguinaldo-mexico.js", "app": true,
+  "crumbs": [["Beneficios", "beneficios/"]], "short": "Aguinaldo México",
+  "title": "Calcular aguinaldo 2027 en México",
+  "description": "Calcula tu aguinaldo 2027 en México: 15 días de salario como mínimo, completo o proporcional, con la parte exenta de ISR (30 UMA). Según la Ley Federal del Trabajo.",
+  "faq": [
+    ["¿Cuántos días de aguinaldo me tocan?", "<p>Como mínimo <strong>15 días de salario</strong> por año trabajado (artículo 87 de la Ley Federal del Trabajo). Muchas empresas dan más: revisa tu contrato o el reglamento interior.</p>"],
+    ["¿Cuándo se paga?", "<p>Antes del <strong>20 de diciembre</strong>. En 2027, el 20 de diciembre cae lunes.</p>"],
+    ["¿Me toca si no trabajé todo el año?", "<p>Sí, la parte proporcional a los días que trabajaste, aunque hayas dejado el empleo antes de diciembre.</p>"],
+    ["¿El aguinaldo paga ISR?", "<p>Está exento hasta <strong>30 UMA</strong>. Con la UMA vigente hasta enero de 2027 ($117.31 diarios), son $3,519.30. Lo que exceda paga ISR como salario. En febrero de 2027 se publica la nueva UMA, que será la que aplique en diciembre.</p>"],
+    ["¿Cómo se calcula mi salario diario?", "<p>Si cobras por mes, divide tu salario mensual entre 30. Si cobras por semana, entre 7.</p>"]
+  ] }
+-->
+<section class="page-head">
+  <div class="wrap">
+    {{CRUMBS}}
+    <h1>¿Cuánto te toca de aguinaldo?</h1>
+    <p class="lead">Calcula tu aguinaldo 2027 en México, completo o proporcional, y cuánto queda exento de ISR.</p>
+    <div class="meta-line"><span class="tag tag-brand">{{ICON:check}} Revisado el {{UPDATED}}</span><span class="tag">México · LFT art. 87</span></div>
+  </div>
+</section>
+<section>
+  <div class="wrap tool-layout">
+    <form class="form-col" id="form" novalidate autocomplete="off">
+      <div class="panel">
+        <h2 class="panel-title"><span class="step-num">1</span>Tu salario</h2>
+        <div class="field mt-2">
+          <span class="label" id="tipo-l">¿Cómo te pagan?</span>
+          <div class="seg" role="radiogroup" aria-labelledby="tipo-l">
+            <input type="radio" name="tipo" id="t-m" value="mensual" checked><label for="t-m">Salario mensual</label>
+            <input type="radio" name="tipo" id="t-d" value="diario"><label for="t-d">Salario diario</label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="salario" data-sal-label>Salario mensual</label>
+          <div class="affix has-pre"><span class="pre">$</span><input class="input" id="salario" name="salario" inputmode="decimal" placeholder="Ej. 12,000" style="--pre-w:32px"></div>
+          <span class="hint">Tu salario base bruto, sin prestaciones.</span>
+          <span class="error-msg">Escribe un monto válido.</span>
+        </div>
+      </div>
+      <div class="panel">
+        <h2 class="panel-title"><span class="step-num">2</span>Tus días</h2>
+        <div class="fields-2 mt-2">
+          <div class="field">
+            <label for="dias">Días de aguinaldo</label>
+            <input class="input" id="dias" name="dias" inputmode="numeric" value="15">
+            <span class="hint">La ley da 15 como mínimo.</span>
+            <span class="error-msg">Entre 15 y 90 días.</span>
+          </div>
+          <div class="field">
+            <label for="ingreso">Fecha de ingreso</label>
+            <input class="input" type="date" id="ingreso" name="ingreso">
+            <span class="hint">Solo si entraste en 2027.</span>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row show-mobile-flex"><button class="btn btn-primary btn-block" type="submit">Calcular aguinaldo</button></div>
+      <p class="mt-2"><button class="btn btn-ghost btn-sm" type="button" id="reset">{{ICON:refresh}} Borrar datos</button></p>
+    </form>
+    <div class="result-col">
+      {{RESULT}}
+      <div class="callout mt-2 hide" id="minwage">{{ICON:alert}}<p></p></div>
+      <div class="callout mt-2">{{ICON:info}}<p>Monto referencial y bruto. El ISR de la parte gravada depende de tus ingresos del mes.</p></div>
+    </div>
+  </div>
+</section>
+<section class="section-tight"><div class="wrap tool-layout" style="padding-bottom:0">{{STEPS}}</div></section>
+<section class="section">
+  <div class="wrap two-col">
+    <div class="prose">
+      <h2>Cómo se calcula el aguinaldo</h2>
+      <div class="formula">Aguinaldo = salario diario × días de aguinaldo × días trabajados ÷ 365</div>
+      <p>Valores de referencia: salario mínimo general 2027 de $348.12 diarios y $462.91 en la Zona Libre de la Frontera Norte (DOF, 21 de diciembre de 2026).</p>
+      <h2>Base legal</h2>
+      <ul>
+        <li>Ley Federal del Trabajo, artículos 87 y 89.</li>
+        <li>Ley del ISR, artículo 93, fracción XIV (exención de 30 UMA).</li>
+      </ul>
+      <h2>Preguntas frecuentes</h2>
+      {{FAQ}}
+    </div>
+    <aside><div class="aside-card aside-sticky"><h3>Fuentes</h3><ul>
+      <li><a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf" target="_blank" rel="noopener">Ley Federal del Trabajo</a></li>
+      <li><a href="https://www.inegi.org.mx/temas/uma/" target="_blank" rel="noopener">INEGI: UMA</a></li>
+      <li><a href="https://www.gob.mx/conasami" target="_blank" rel="noopener">CONASAMI</a></li>
+    </ul><hr style="margin:16px 0"><h3>Otros países</h3><ul><li><a href="{{BASE}}beneficios/">Aguinaldo y prima en Latinoamérica</a></li></ul></div></aside>
+  </div>
+</section>
