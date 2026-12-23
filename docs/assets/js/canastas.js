@@ -1,6 +1,7 @@
-import { $, $$, money, store, parseAmount, esc, today, longDate } from "./core.js";
-import { showResult, bindResultActions } from "./ui.js";
-import { basketQuote } from "./calc.js";
+import { $, $$, money as fmt, symbol, store, parseAmount, esc, today, longDate, getCountry, onCountry } from "./core.js?v=2ebe7c99";
+import { COUNTRY } from "./countries.js?v=2ebe7c99";
+import { showResult, bindResultActions } from "./ui.js?v=2ebe7c99";
+import { basketQuote } from "./calc.js?v=2ebe7c99";
 
 const KEY = "canastas";
 const PRESETS = {
@@ -9,6 +10,21 @@ const PRESETS = {
   premium: { items: [["Panetón artesanal", 1, 45], ["Vino tinto", 1, 35], ["Chocolates finos", 1, 25], ["Frutos secos", 1, 18], ["Queso madurado", 1, 22], ["Embutidos", 1, 20], ["Taza decorada", 1, 12]], empaque: 25, manoObra: 6 },
   vacia: { items: [["", 1, ""]], empaque: "", manoObra: "" },
 };
+// Moneda, impuesto y redondeo según el país elegido
+let cc = COUNTRY[getCountry()];
+const money = (v) => fmt(v, cc.cur);
+function applyCountry() {
+  $$("[data-sym]").forEach((el) => (el.textContent = symbol(cc.cur)));
+  $("#tax-label").textContent = `Incluir ${cc.tax.name} (${Math.round(cc.tax.rate * 100)}%)`;
+  $("#tax-hint").textContent = `Solo si emites comprobantes con ${cc.tax.name}.`;
+}
+// Los costos de ejemplo son precios de Lima: en otros países se dejan en blanco
+const presetFor = (name) => {
+  const p = PRESETS[name];
+  if (cc === COUNTRY.PE || name === "vacia") return p;
+  return { items: p.items.map(([n, q]) => [n, q, ""]), empaque: "", manoObra: "" };
+};
+
 const tpl = $("#item-tpl");
 const itemsEl = $("#items");
 const num = (v, def = 0) => { const n = parseAmount(v); return Number.isFinite(n) ? n : def; };
@@ -18,12 +34,13 @@ function addItem([nombre, cant, costo]) {
   node.querySelector("[data-i=nombre]").value = nombre;
   node.querySelector("[data-i=cant]").value = cant;
   node.querySelector("[data-i=costo]").value = costo;
+  node.querySelectorAll("[data-sym]").forEach((el) => (el.textContent = symbol(cc.cur)));
   node.querySelector("[data-del]").addEventListener("click", () => { node.remove(); if (!itemsEl.children.length) addItem(["", 1, ""]); update(); });
   itemsEl.appendChild(node);
 }
 
 function loadPreset(name) {
-  const p = PRESETS[name];
+  const p = presetFor(name);
   itemsEl.innerHTML = "";
   p.items.forEach(addItem);
   $("#empaque").value = p.empaque;
@@ -49,7 +66,7 @@ function update() {
   const items = s.items.map(([n, c, k]) => ({ nombre: n.trim(), cant: num(c, 0), costo: num(k, 0) }));
   const unidades = Math.max(1, Math.round(num(s.unidades, 1)));
   $$("[data-u]").forEach((el) => (el.textContent = unidades));
-  const q = basketQuote({ items, empaque: num(s.empaque), manoObra: num(s.manoObra), transporte: num(s.transporte), unidades, margen: num(s.margen, 30), modo: s.modo, precio: num(s.precio), redondeo: s.redondeo, igv: s.igv });
+  const q = basketQuote({ items, empaque: num(s.empaque), manoObra: num(s.manoObra), transporte: num(s.transporte), unidades, margen: num(s.margen, 30), modo: s.modo, precio: num(s.precio), redondeo: s.redondeo, igv: s.igv, taxRate: cc.tax.rate, escala: cc.round || 1 });
   last = { s, q, items, unidades };
   $("#items-sub").textContent = q.productos ? `Productos por canasta: ${money(q.productos)}` : "";
   if (!q.costoUnit) {
@@ -63,16 +80,16 @@ function update() {
   const loss = q.ganUnit < 0;
   const rows = [
     ["Costo por canasta", money(q.costoUnit)],
-    [s.igv ? "Precio sin IGV" : "Precio de venta", money(q.precioSinIgv)],
+    [s.igv ? `Precio sin ${cc.tax.name}` : "Precio de venta", money(q.precioSinIgv)],
   ];
-  if (s.igv) rows.push(["IGV (18%)", money(q.igvUnit)]);
+  if (s.igv) rows.push([`${cc.tax.name} (${Math.round(cc.tax.rate * 100)}%)`, money(q.igvUnit)]);
   rows.push(["Ganancia por canasta", money(q.ganUnit), loss ? "minus" : ""]);
   rows.push(["Margen real", `${q.margenReal}%`]);
   rows.push(["Recargo sobre el costo", `${q.recargo}%`]);
   showResult({
     label: s.modo === "precio" ? "Tu precio por canasta" : "Precio sugerido por canasta",
-    amount: q.precioUnit, cur: "PEN",
-    note: loss ? "<strong>Con este precio pierdes dinero.</strong> Sube el precio o baja tus costos." : `Ganas ${money(q.ganUnit)} por canasta${s.igv ? ", sin contar el IGV" : ""}.`,
+    amount: q.precioUnit, cur: cc.cur,
+    note: loss ? "<strong>Con este precio pierdes dinero.</strong> Sube el precio o baja tus costos." : `Ganas ${money(q.ganUnit)} por canasta${s.igv ? `, sin contar el ${cc.tax.name}` : ""}.`,
     rows,
     share: `Canasta navideña: costo ${money(q.costoUnit)}, precio ${money(q.precioUnit)}, ganancia ${money(q.ganUnit)} por canasta (${q.margenReal}% de margen).`,
   });
@@ -93,7 +110,7 @@ function printQuote() {
       <h2 style="font-size:14pt;margin-top:24px">Contenido de cada canasta</h2>
       <ul>${lines}</ul>
       <table style="margin-top:20px"><tbody>
-        <tr><td>Precio por canasta${s.igv ? " (incluye IGV)" : ""}</td><td class="n">${money(q.precioUnit)}</td></tr>
+        <tr><td>Precio por canasta${s.igv ? ` (incluye ${cc.tax.name})` : ""}</td><td class="n">${money(q.precioUnit)}</td></tr>
         <tr><td>Cantidad</td><td class="n">${unidades}</td></tr>
       </tbody><tfoot><tr><td>Total</td><td class="n">${money(q.ventaTotal)}</td></tr></tfoot></table>
       ${s.contacto ? `<p style="margin-top:24px">Pedidos y consultas: <strong>${esc(s.contacto)}</strong></p>` : ""}
@@ -103,6 +120,9 @@ function printQuote() {
   window.print();
   setTimeout(() => document.body.classList.remove("printing-quote"), 500);
 }
+
+applyCountry();
+onCountry((code) => { cc = COUNTRY[code]; applyCountry(); update(); });
 
 const saved = store.get(KEY);
 if (saved?.items?.length) {

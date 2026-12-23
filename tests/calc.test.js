@@ -116,6 +116,14 @@ eq("canasta costo unitario", q.costoUnit, 55);
 eq("canasta precio redondeado", q.precioUnit, 78.9);
 eq("niceUp 132 → 132.90", C.niceUp(132), 132.9);
 eq("niceUp 132.95 → 133.90", C.niceUp(132.95), 133.9);
+eq("niceUp pesos 87 300 → 87 900", C.niceUp(87300, 1000), 87900);
+eq("niceUp pesos 12 340 → 12 400", C.niceUp(12340, 1000), 12400);
+const qmx = C.basketQuote({ items: [{ costo: 70, cant: 1 }], margen: 30, redondeo: false, igv: true, taxRate: 0.16 });
+eq("canasta IVA 16% precio", qmx.precioUnit, 116);
+eq("canasta IVA 16% sin IVA", qmx.precioSinIgv, 100);
+eq("canasta IVA 16% impuesto", qmx.igvUnit, 16);
+const qco = C.basketQuote({ items: [{ costo: 61000, cant: 1 }], margen: 30, escala: 1000 });
+eq("canasta COP redondeo", qco.precioUnit, 87900);
 
 // --- Feriados
 eq("Perú 2027 = 16 feriados", H.list("PE", 2027).filter((h) => h.cat === "n").length, 16);

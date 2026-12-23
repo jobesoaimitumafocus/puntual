@@ -5,7 +5,7 @@
   "faq": [
     ["¿Qué diferencia hay entre margen y recargo?", "<p>El <strong>margen</strong> es la parte del precio que es ganancia: si vendes a 100 y ganas 30, tu margen es 30%. El <strong>recargo</strong> es cuánto le sumas al costo: ganar 30 sobre un costo de 70 es un recargo de 43%. Mucha gente confunde los dos y termina ganando menos de lo que cree.</p>"],
     ["¿Qué margen debo usar?", "<p>Depende de tu competencia y de cuánto trabajo pones en armar cada canasta. Para ventas por encargo, un margen de 25% a 40% es común. Prueba varios y compara con los precios de tu zona.</p>"],
-    ["¿Debo incluir el IGV?", "<p>Si tienes un negocio formal que emite facturas o boletas con IGV, activa la opción y el precio final incluirá el 18%. Si vendes como persona natural en el Nuevo RUS o de manera informal, déjalo apagado.</p>"],
+    ["¿Debo incluir el impuesto (IGV o IVA)?", "<p>Si tienes un negocio formal que emite facturas o boletas con impuesto, activa la opción y el precio final lo incluirá: IGV de 18% en Perú, IVA de 16% en México, 19% en Colombia y Chile, 21% en Argentina, 15% en Ecuador y 13% en Bolivia. Si vendes de manera informal o en un régimen simplificado sin impuesto, déjalo apagado.</p>"],
     ["¿La cotización muestra mis costos?", "<p>No. La cotización para tu cliente muestra solo los productos, la cantidad de canastas y el precio. Tus costos y tu ganancia no aparecen.</p>"]
   ] }
 -->
@@ -43,9 +43,9 @@
       <div class="panel">
         <h2 class="panel-title"><span class="step-num">3</span>Otros costos</h2>
         <div class="fields-2 mt-2">
-          <div class="field"><label for="empaque">Canasta y empaque, por unidad</label><div class="affix has-pre"><span class="pre">S/</span><input class="input" id="empaque" data-f inputmode="decimal" placeholder="0"></div><span class="hint">Canasta, papel celofán, lazo, tarjeta.</span></div>
-          <div class="field"><label for="manoObra">Mano de obra, por unidad</label><div class="affix has-pre"><span class="pre">S/</span><input class="input" id="manoObra" data-f inputmode="decimal" placeholder="0"></div><span class="hint">Lo que pagas (o te pagas) por armarla.</span></div>
-          <div class="field"><label for="transporte">Transporte y delivery, total</label><div class="affix has-pre"><span class="pre">S/</span><input class="input" id="transporte" data-f inputmode="decimal" placeholder="0"></div><span class="hint">Se reparte entre todas las canastas.</span></div>
+          <div class="field"><label for="empaque">Canasta y empaque, por unidad</label><div class="affix has-pre"><span class="pre" data-sym>S/</span><input class="input" id="empaque" data-f inputmode="decimal" placeholder="0"></div><span class="hint">Canasta, papel celofán, lazo, tarjeta.</span></div>
+          <div class="field"><label for="manoObra">Mano de obra, por unidad</label><div class="affix has-pre"><span class="pre" data-sym>S/</span><input class="input" id="manoObra" data-f inputmode="decimal" placeholder="0"></div><span class="hint">Lo que pagas (o te pagas) por armarla.</span></div>
+          <div class="field"><label for="transporte">Transporte y delivery, total</label><div class="affix has-pre"><span class="pre" data-sym>S/</span><input class="input" id="transporte" data-f inputmode="decimal" placeholder="0"></div><span class="hint">Se reparte entre todas las canastas.</span></div>
           <div class="field"><label for="unidades">Canastas a vender</label><input class="input" id="unidades" data-f inputmode="numeric" value="20"></div>
         </div>
       </div>
@@ -63,10 +63,10 @@
         </div>
         <div class="field mt-2 hide" data-modo="precio">
           <label for="precio">Precio de venta por canasta</label>
-          <div class="affix has-pre"><span class="pre">S/</span><input class="input" id="precio" data-f inputmode="decimal" placeholder="Ej. 120"></div>
+          <div class="affix has-pre"><span class="pre" data-sym>S/</span><input class="input" id="precio" data-f inputmode="decimal" placeholder="Ej. 120"></div>
         </div>
         <label class="switch" data-modo="margen"><span><span class="t">Redondear a precio de vitrina</span><span class="d">Por ejemplo, 87.90 en lugar de 86.43.</span></span><input type="checkbox" id="redondeo" checked></label>
-        <label class="switch"><span><span class="t">Incluir IGV (18%)</span><span class="d">Solo si emites comprobantes con IGV.</span></span><input type="checkbox" id="igv"></label>
+        <label class="switch"><span><span class="t" id="tax-label">Incluir IGV (18%)</span><span class="d" id="tax-hint">Solo si emites comprobantes con IGV.</span></span><input type="checkbox" id="igv"></label>
       </div>
 
       <div class="panel no-print">
@@ -96,7 +96,7 @@
     <h2>Cómo calculamos el precio</h2>
     <div class="formula">Costo por canasta = productos + empaque + mano de obra + transporte ÷ canastas</div>
     <div class="formula">Precio = costo ÷ (1 − margen)</div>
-    <p>Así, si tu canasta cuesta S/ 70 y quieres un margen de 30%, el precio es S/ 100: ganas S/ 30, que son el 30% de lo que cobras.</p>
+    <p>Así, si tu canasta cuesta 70 y quieres un margen de 30%, el precio es 100: ganas 30, que son el 30% de lo que cobras.</p>
     <h2>Preguntas frecuentes</h2>
     {{FAQ}}
   </div>
@@ -108,7 +108,7 @@
   <div class="item-row">
     <input class="input" data-i="nombre" placeholder="Producto" aria-label="Producto">
     <input class="input" data-i="cant" inputmode="decimal" placeholder="1" aria-label="Cantidad">
-    <div class="affix has-pre"><span class="pre">S/</span><input class="input" data-i="costo" inputmode="decimal" placeholder="0.00" aria-label="Costo unitario"></div>
+    <div class="affix has-pre"><span class="pre" data-sym>S/</span><input class="input" data-i="costo" inputmode="decimal" placeholder="0.00" aria-label="Costo unitario"></div>
     <button class="icon-btn" type="button" data-del aria-label="Quitar producto">{{ICON:trash}}</button>
   </div>
 </template>

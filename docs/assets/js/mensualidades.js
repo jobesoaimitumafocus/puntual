@@ -1,6 +1,7 @@
-import { $, $$, money, store, parseAmount, esc, downloadICS, toast } from "./core.js";
-import { showResult, bindResultActions } from "./ui.js";
-import { tuitionPlan } from "./calc.js";
+import { $, $$, money, store, parseAmount, esc, downloadICS, toast, getCountry, onCountry } from "./core.js?v=2ebe7c99";
+import { COUNTRY } from "./countries.js?v=2ebe7c99";
+import { showResult, bindResultActions } from "./ui.js?v=2ebe7c99";
+import { tuitionPlan } from "./calc.js?v=2ebe7c99";
 
 const KEY = "mensualidades";
 const SYMS = { PEN: "S/", MXN: "$", COP: "$", CLP: "$", ARS: "$", USD: "US$", BOB: "Bs" };
@@ -8,7 +9,7 @@ const tpl = $("#kid-tpl");
 const kidsEl = $("#kids");
 const defaults = () => ({ nombre: "", cuota: "", cuotasPorCiclo: "5", matricula: "", ciclos: "10", inicioYear: "2027", otrosAnual: "", dia: "5" });
 
-let state = store.get(KEY) || { moneda: "PEN", aumento: "5", kids: [defaults()] };
+let state = store.get(KEY) || { moneda: COUNTRY[getCountry()].cur, aumento: "5", kids: [defaults()] };
 
 function addKid(data) {
   const node = tpl.content.firstElementChild.cloneNode(true);
@@ -103,14 +104,16 @@ function icsFirstYear() {
   downloadICS("pensiones-primer-anio.ics", evs);
 }
 
-$("#moneda").value = state.moneda || "PEN";
+$("#moneda").value = state.moneda || COUNTRY[getCountry()].cur;
 $("#aumento").value = state.aumento ?? "5";
 (state.kids?.length ? state.kids : [defaults()]).forEach(addKid);
 document.addEventListener("input", (e) => { if (e.target.closest(".form-col")) update(); });
 document.addEventListener("change", (e) => { if (e.target.closest(".form-col")) update(); });
 $("#add-kid").addEventListener("click", () => { addKid(defaults()); update(); kidsEl.lastElementChild.querySelector("[data-k=nombre]").focus(); });
 $("#go").addEventListener("click", () => $("#result").scrollIntoView({ behavior: "smooth" }));
-$("#reset").addEventListener("click", () => { store.remove(KEY); kidsEl.innerHTML = ""; addKid(defaults()); $("#aumento").value = "5"; $("#moneda").value = "PEN"; update(); });
+$("#reset").addEventListener("click", () => { store.remove(KEY); kidsEl.innerHTML = ""; addKid(defaults()); $("#aumento").value = "5"; $("#moneda").value = COUNTRY[getCountry()].cur; update(); });
+// Si la persona cambia de país, la moneda la sigue
+onCountry((code, active) => { if (active) { $("#moneda").value = COUNTRY[code].cur; update(); } });
 $("#ics").addEventListener("click", icsFirstYear);
 bindResultActions();
 update();

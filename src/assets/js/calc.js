@@ -343,7 +343,7 @@ export function savingPerMonth(meta, meses) {
  * Cotización de canastas.
  * modo "margen": precio = costo / (1 − margen). modo "precio": la persona fija el precio.
  */
-export function basketQuote({ items = [], empaque = 0, manoObra = 0, transporte = 0, unidades = 1, margen = 30, modo = "margen", precio = 0, redondeo = true, igv = false }) {
+export function basketQuote({ items = [], empaque = 0, manoObra = 0, transporte = 0, unidades = 1, margen = 30, modo = "margen", precio = 0, redondeo = true, igv = false, taxRate = 0.18, escala = 1 }) {
   const productos = r2(items.reduce((s, it) => s + (Number(it.costo) || 0) * (Number(it.cant) || 0), 0));
   const fijosPorUnidad = unidades > 0 ? (transporte || 0) / unidades : 0;
   const costoUnit = r2(productos + (empaque || 0) + (manoObra || 0) + fijosPorUnidad);
@@ -352,11 +352,11 @@ export function basketQuote({ items = [], empaque = 0, manoObra = 0, transporte 
   else {
     const m = Math.min(95, Math.max(0, margen)) / 100;
     precioUnit = costoUnit / (1 - m);
-    if (igv) precioUnit *= 1.18;
-    if (redondeo) precioUnit = niceUp(precioUnit);
+    if (igv) precioUnit *= 1 + taxRate;
+    if (redondeo) precioUnit = niceUp(precioUnit, escala);
   }
   precioUnit = r2(precioUnit);
-  const precioSinIgv = igv ? r2(precioUnit / 1.18) : precioUnit;
+  const precioSinIgv = igv ? r2(precioUnit / (1 + taxRate)) : precioUnit;
   const ganUnit = r2(precioSinIgv - costoUnit);
   const margenReal = precioSinIgv > 0 ? r2(ganUnit / precioSinIgv * 100) : 0;
   const recargo = costoUnit > 0 ? r2(ganUnit / costoUnit * 100) : 0;
@@ -367,9 +367,11 @@ export function basketQuote({ items = [], empaque = 0, manoObra = 0, transporte 
   };
 }
 
-/** Redondea hacia arriba a un precio «de vitrina»: 87.30 → 87.90; 132 → 134.90 (termina en .90). */
-export function niceUp(v) {
+/** Redondea hacia arriba a un precio «de vitrina»: 87.30 → 87.90; 132 → 132.90 (termina en .90).
+ *  Con escala 1000 (pesos colombianos, chilenos, argentinos): 87 300 → 87 900. */
+export function niceUp(v, escala = 1) {
   if (v <= 0) return 0;
+  if (escala !== 1) return Math.round(niceUp(v / escala) * escala);
   if (v < 20) return Math.ceil(v * 10 - 0.0001) / 10;
   const base = Math.floor(v);
   const cand = base + 0.9;

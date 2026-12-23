@@ -1,6 +1,6 @@
-import { $, money, persistForm, readForm, plural } from "./core.js";
-import { showResult, bindResultActions, readMoney } from "./ui.js";
-import { peFeriadoTrabajado } from "./calc.js";
+import { $, money, persistForm, readForm, plural } from "./core.js?v=2ebe7c99";
+import { showResult, bindResultActions, readMoney } from "./ui.js?v=2ebe7c99";
+import { peFeriadoTrabajado } from "./calc.js?v=2ebe7c99";
 
 const form = $("#form");
 const saved = persistForm(form, "feriado");

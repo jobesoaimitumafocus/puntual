@@ -1,6 +1,6 @@
-import { $, money, persistForm, longDate, plural } from "./core.js";
-import { showResult, bindResultActions, readMoney, readDate } from "./ui.js";
-import { boAguinaldo, d } from "./calc.js";
+import { $, money, persistForm, longDate, plural } from "./core.js?v=2ebe7c99";
+import { showResult, bindResultActions, readMoney, readDate } from "./ui.js?v=2ebe7c99";
+import { boAguinaldo, d } from "./calc.js?v=2ebe7c99";
 
 const form = $("#form");
 const saved = persistForm(form, "ag-bo");

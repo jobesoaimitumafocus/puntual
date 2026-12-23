@@ -18,7 +18,7 @@
       <h1>Tus fechas y tus pagos, claros.</h1>
       <p class="lead">Feriados, gratificación, CTS, aguinaldo y más. Calcula en segundos, con la ley a la mano y sin dejar tus datos en ningún lado.</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="{{BASE}}gratificacion/">Calcular mi gratificación {{ICON:arrow-right}}</a>
+        <a class="btn btn-primary" id="hero-cta" href="{{BASE}}gratificacion/"><span>Calcular mi gratificación</span> {{ICON:arrow-right}}</a>
         <a class="btn" href="{{BASE}}feriados/">Ver feriados 2027</a>
       </div>
       <ul class="hero-points">
@@ -30,12 +30,8 @@
     <div>
       <div class="next-card" id="next-card" aria-live="polite">
         <div class="next-card-top">
-          <span class="next-label">Próximo feriado</span>
-          <label class="sr-only" for="home-country">País</label>
-          <select class="select" id="home-country" style="width:auto;min-height:38px;font-size:.9rem;padding-left:12px">
-            <option value="PE">Perú</option><option value="MX">México</option><option value="CO">Colombia</option>
-            <option value="CL">Chile</option><option value="AR">Argentina</option><option value="EC">Ecuador</option><option value="BO">Bolivia</option>
-          </select>
+          <span class="next-label">Próximo feriado · <span data-cc-name>Perú</span></span>
+          <button class="btn btn-sm btn-ghost next-change" type="button" data-picker-open aria-label="Cambiar de país">Cambiar</button>
         </div>
         <div class="next-date">
           <div class="cal-chip"><span class="m" data-k="m">—</span><span class="d" data-k="d">—</span></div>
@@ -60,37 +56,73 @@
         <span class="tool-icon">{{ICON:calendar}}</span><span class="tool-arrow">{{ICON:arrow-right}}</span>
         <h3>Feriados 2027</h3>
         <p>Feriados, días no laborables y fines de semana largos, mes a mes.</p>
-        <span class="tool-meta"><span class="tag">7 países</span></span>
+        <span class="tool-meta"><span class="tag" data-cc-name>Perú</span></span>
       </a>
-      <a class="tool" href="{{BASE}}gratificacion/">
+      <a class="tool" href="{{BASE}}gratificacion/" data-cc="PE">
         <span class="tool-icon">{{ICON:gift}}</span><span class="tool-arrow">{{ICON:arrow-right}}</span>
         <h3>Gratificación</h3>
         <p>Cuánto te toca en julio y diciembre, con la bonificación del 9%.</p>
         <span class="tool-meta"><span class="tag">Perú</span></span>
       </a>
-      <a class="tool" href="{{BASE}}cts/">
+      <a class="tool" href="{{BASE}}cts/" data-cc="PE">
         <span class="tool-icon">{{ICON:vault}}</span><span class="tool-arrow">{{ICON:arrow-right}}</span>
         <h3>CTS</h3>
         <p>Tu depósito de mayo o noviembre, completo o proporcional.</p>
         <span class="tool-meta"><span class="tag">Perú</span></span>
       </a>
-      <a class="tool" href="{{BASE}}liquidacion/">
+      <a class="tool" href="{{BASE}}liquidacion/" data-cc="PE">
         <span class="tool-icon">{{ICON:briefcase}}</span><span class="tool-arrow">{{ICON:arrow-right}}</span>
         <h3>Liquidación</h3>
         <p>Lo que te deben pagar al dejar un trabajo: CTS, gratificación y vacaciones truncas.</p>
         <span class="tool-meta"><span class="tag">Perú</span></span>
       </a>
-      <a class="tool" href="{{BASE}}feriado-trabajado/">
+      <a class="tool" href="{{BASE}}feriado-trabajado/" data-cc="PE">
         <span class="tool-icon">{{ICON:clock}}</span><span class="tool-arrow">{{ICON:arrow-right}}</span>
         <h3>Feriado trabajado</h3>
         <p>Cuánto te deben pagar si trabajas un feriado sin descanso a cambio.</p>
         <span class="tool-meta"><span class="tag">Perú</span></span>
       </a>
+      <a class="tool hide" href="{{BASE}}aguinaldo-mexico/" data-cc="MX">
+        <span class="tool-icon">{{ICON:gift}}</span><span class="tool-arrow">{{ICON:arrow-right}}</span>
+        <h3>Aguinaldo</h3>
+        <p>Al menos 15 días de salario, completo o proporcional, con la parte exenta de ISR.</p>
+        <span class="tool-meta"><span class="tag">México</span></span>
+      </a>
+      <a class="tool hide" href="{{BASE}}prima-colombia/" data-cc="CO">
+        <span class="tool-icon">{{ICON:gift}}</span><span class="tool-arrow">{{ICON:arrow-right}}</span>
+        <h3>Prima de servicios</h3>
+        <p>Tu prima de junio o diciembre, y tus cesantías e intereses del año.</p>
+        <span class="tool-meta"><span class="tag">Colombia</span></span>
+      </a>
+      <a class="tool hide" href="{{BASE}}aguinaldo-argentina/" data-cc="AR">
+        <span class="tool-icon">{{ICON:gift}}</span><span class="tool-arrow">{{ICON:arrow-right}}</span>
+        <h3>Aguinaldo (SAC)</h3>
+        <p>La mitad del mejor sueldo de cada semestre, bruto y neto.</p>
+        <span class="tool-meta"><span class="tag">Argentina</span></span>
+      </a>
+      <a class="tool hide" href="{{BASE}}decimos-ecuador/" data-cc="EC">
+        <span class="tool-icon">{{ICON:gift}}</span><span class="tool-arrow">{{ICON:arrow-right}}</span>
+        <h3>Décimo tercero y cuarto</h3>
+        <p>Tus décimos completos o proporcionales, con el salario básico de USD 500.</p>
+        <span class="tool-meta"><span class="tag">Ecuador</span></span>
+      </a>
+      <a class="tool hide" href="{{BASE}}aguinaldo-bolivia/" data-cc="BO">
+        <span class="tool-icon">{{ICON:gift}}</span><span class="tool-arrow">{{ICON:arrow-right}}</span>
+        <h3>Aguinaldo de Navidad</h3>
+        <p>Un sueldo con el promedio de septiembre a noviembre, sin descuentos.</p>
+        <span class="tool-meta"><span class="tag">Bolivia</span></span>
+      </a>
+      <div class="tool hide" data-cc="CL" style="cursor:default">
+        <span class="tool-icon">{{ICON:info}}</span>
+        <h3>Beneficios en Chile</h3>
+        <p>En Chile no hay aguinaldo obligatorio por ley en el sector privado. La gratificación legal llegará pronto a Puntual.</p>
+        <span class="tool-meta"><span class="tag">Próximamente</span></span>
+      </div>
       <a class="tool" href="{{BASE}}beneficios/">
         <span class="tool-icon">{{ICON:globe}}</span><span class="tool-arrow">{{ICON:arrow-right}}</span>
-        <h3>Aguinaldo y prima</h3>
-        <p>Aguinaldo de México, Argentina y Bolivia, prima de Colombia y décimos de Ecuador.</p>
-        <span class="tool-meta"><span class="tag">5 países</span></span>
+        <h3>Beneficios en otros países</h3>
+        <p>Gratificación, aguinaldo, prima y décimos: cómo se calculan y cuándo se pagan en cada país.</p>
+        <span class="tool-meta"><span class="tag">7 países</span></span>
       </a>
       <a class="tool" href="{{BASE}}feriados/comparar/">
         <span class="tool-icon">{{ICON:scale}}</span><span class="tool-arrow">{{ICON:arrow-right}}</span>
@@ -114,28 +146,20 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="paysec">
   <div class="wrap">
     <div class="section-head">
-      <h2>Fechas de pago en Perú, 2027</h2>
-      <p>Las cuatro fechas que todo trabajador en planilla debería tener en el calendario.</p>
+      <h2>Fechas de pago en <span data-cc-name>Perú</span>, 2027</h2>
+      <p>Las fechas que todo trabajador en planilla debería tener en el calendario.</p>
     </div>
     <div class="paydates" id="paydates">
-      <a class="paydate" href="{{BASE}}cts/" data-date="2027-05-15" style="text-decoration:none">
-        <div class="when">Hasta el sábado 15 de mayo</div><div class="what">Depósito de CTS</div><div class="note">Periodo noviembre 2026 – abril 2027</div>
-      </a>
-      <a class="paydate" href="{{BASE}}gratificacion/" data-date="2027-07-15" style="text-decoration:none">
-        <div class="when">Hasta el jueves 15 de julio</div><div class="what">Gratificación de Fiestas Patrias</div><div class="note">Periodo enero – junio 2027</div>
-      </a>
-      <a class="paydate" href="{{BASE}}cts/" data-date="2027-11-15" style="text-decoration:none">
-        <div class="when">Hasta el lunes 15 de noviembre</div><div class="what">Depósito de CTS</div><div class="note">Periodo mayo – octubre 2027</div>
-      </a>
-      <a class="paydate" href="{{BASE}}gratificacion/" data-date="2027-12-15" style="text-decoration:none">
-        <div class="when">Hasta el miércoles 15 de diciembre</div><div class="what">Gratificación de Navidad</div><div class="note">Periodo julio – diciembre 2027</div>
-      </a>
+      <a class="paydate" href="{{BASE}}cts/" style="text-decoration:none"><div class="when">Hasta el sábado 15 de mayo</div><div class="what">Depósito de CTS</div><div class="note">Periodo noviembre 2026 – abril 2027</div></a>
+      <a class="paydate" href="{{BASE}}gratificacion/" style="text-decoration:none"><div class="when">Hasta el jueves 15 de julio</div><div class="what">Gratificación de Fiestas Patrias</div><div class="note">Periodo enero – junio 2027</div></a>
+      <a class="paydate" href="{{BASE}}cts/" style="text-decoration:none"><div class="when">Hasta el lunes 15 de noviembre</div><div class="what">Depósito de CTS</div><div class="note">Periodo mayo – octubre 2027</div></a>
+      <a class="paydate" href="{{BASE}}gratificacion/" style="text-decoration:none"><div class="when">Hasta el miércoles 15 de diciembre</div><div class="what">Gratificación de Navidad</div><div class="note">Periodo julio – diciembre 2027</div></a>
     </div>
     <div class="btn-row mt-3">
-      <button class="btn btn-sm" type="button" id="paydates-ics">{{ICON:bell}} Agregar las 4 fechas a mi calendario</button>
+      <button class="btn btn-sm" type="button" id="paydates-ics">{{ICON:bell}} Agregar estas fechas a mi calendario</button>
     </div>
   </div>
 </section>

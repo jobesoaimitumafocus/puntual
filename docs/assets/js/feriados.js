@@ -1,14 +1,13 @@
-import { $, $$, today, daysBetween, longDate, MONTHS, WEEKDAYS_SHORT, MONTHS_SHORT, capitalize, store, downloadICS, shareWhatsApp, esc, pageUrl, guessCountry } from "./core.js";
-import { COUNTRIES, YEARS, list, longWeekends, stats, CAT, STATUS, upcoming } from "./holidays.js";
+import { $, $$, today, daysBetween, longDate, MONTHS, WEEKDAYS_SHORT, MONTHS_SHORT, capitalize, downloadICS, shareWhatsApp, esc, pageUrl, getCountry, setCountry, onCountry } from "./core.js?v=2ebe7c99";
+import { COUNTRIES, YEARS, list, longWeekends, stats, CAT, STATUS, upcoming } from "./holidays.js?v=2ebe7c99";
 
 const params = new URLSearchParams(location.search);
 let country = (params.get("pais") || "").toUpperCase();
-if (!COUNTRIES[country]) country = guessCountry();
+if (COUNTRIES[country]) { if (country !== getCountry()) setCountry(country, { active: false }); }
+else country = getCountry();
 let year = Number(params.get("anio"));
 if (!YEARS.includes(year)) year = today().getFullYear() >= 2027 || today().getMonth() === 11 ? 2027 : 2026;
 
-const sel = $("#country");
-sel.value = country;
 $(`#y${year}`).checked = true;
 
 function render() {
@@ -94,7 +93,7 @@ function render() {
     + `<li>Revisión de Puntual: ${esc("23 de diciembre de 2026")}.</li>`;
 }
 
-sel.addEventListener("change", () => { country = sel.value; store.set("country", country); render(); });
+onCountry((code) => { country = code; render(); });
 $$("input[name=year]").forEach((r) => r.addEventListener("change", () => { year = Number(r.value); render(); }));
 
 $("#ics").addEventListener("click", () => {

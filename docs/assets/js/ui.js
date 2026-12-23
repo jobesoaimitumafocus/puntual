@@ -1,5 +1,5 @@
 // Puntual — resultado estándar de las calculadoras.
-import { $, amountHTML, money, esc, shareWhatsApp, copyText, pageUrl, parseAmount, validate } from "./core.js";
+import { $, amountHTML, money, esc, shareWhatsApp, copyText, pageUrl, parseAmount, validate } from "./core.js?v=2ebe7c99";
 
 let shareText = "";
 

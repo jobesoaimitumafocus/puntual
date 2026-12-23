@@ -1,6 +1,6 @@
-import { $, money, persistForm, readForm, longDate, plural, MONTHS } from "./core.js";
-import { showResult, bindResultActions, readMoney, readDate } from "./ui.js";
-import { peRemuneracion, peCTS, peGratiForCts, peCtsPeriod, PE_REGIMES, VALUES } from "./calc.js";
+import { $, money, persistForm, readForm, longDate, plural, MONTHS } from "./core.js?v=2ebe7c99";
+import { showResult, bindResultActions, readMoney, readDate } from "./ui.js?v=2ebe7c99";
+import { peRemuneracion, peCTS, peGratiForCts, peCtsPeriod, PE_REGIMES, VALUES } from "./calc.js?v=2ebe7c99";
 
 const form = $("#form");
 const YEAR = 2027;

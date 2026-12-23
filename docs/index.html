@@ -24,7 +24,7 @@
 <link rel="apple-touch-icon" href="/puntual/apple-touch-icon.png">
 <link rel="manifest" href="/puntual/site.webmanifest">
 <link rel="preload" href="/puntual/assets/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/puntual/assets/css/site.css?v=fdbd8f45">
+<link rel="stylesheet" href="/puntual/assets/css/site.css?v=2ebe7c99">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Puntual", "url": "https://jobesoaimitumafocus.github.io/puntual/", "inLanguage": "es-419", "description": "Feriados 2027 de Perú y Latinoamérica, y calculadoras gratuitas de gratificación, CTS, liquidación, aguinaldo y prima. Con la ley vigente, sin registro y sin publicidad."}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Puntual es gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Todas las herramientas son gratuitas, no necesitas crear una cuenta y no hay publicidad."}}, {"@type": "Question", "name": "¿Guardan mis datos?", "acceptedAnswer": {"@type": "Answer", "text": "No. Lo que escribes se queda en tu teléfono o computadora, para que no tengas que escribirlo de nuevo. No lo enviamos a ningún servidor. Puedes borrarlo cuando quieras con el botón «Borrar datos» de cada herramienta."}}, {"@type": "Question", "name": "¿Los montos son exactos?", "acceptedAnswer": {"@type": "Answer", "text": "Son montos referenciales calculados con la ley vigente y las reglas del régimen que elijas. Tu empleador puede tener conceptos que no conocemos, como bonos o descuentos. Si un monto no coincide, revisa tu boleta y consulta con tu empleador o con la autoridad de trabajo de tu país."}}, {"@type": "Question", "name": "¿Cada cuánto se actualiza?", "acceptedAnswer": {"@type": "Answer", "text": "Revisamos las normas cada vez que cambia un valor oficial, como la remuneración mínima o un nuevo feriado. Cada página muestra la fecha de su última revisión y las fuentes que usamos."}}, {"@type": "Question", "name": "¿Sirve para mi país?", "acceptedAnswer": {"@type": "Answer", "text": "El calendario de feriados cubre Perú, México, Colombia, Chile, Argentina, Ecuador y Bolivia. Las calculadoras de gratificación, CTS y liquidación son para Perú, y hay calculadoras propias para el aguinaldo de México, Argentina y Bolivia, la prima de Colombia y los décimos de Ecuador."}}]}</script>
 </head>
 <body data-base="/puntual/" data-page="">
@@ -32,16 +32,28 @@
 <header class="site-header" id="top">
   <div class="wrap">
     <a class="brand" href="/puntual/" aria-label="Puntual, inicio"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f7a5f"/><circle cx="16" cy="16.5" r="8.5" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M16 16.5V11.2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="16.5" r="1.9" fill="#fff"/><circle cx="24.6" cy="7.4" r="3" fill="#f2b33d"/></svg><span>Puntual</span><span class="beta">Beta</span></a>
-    <nav class="nav" aria-label="Principal"><a href="/puntual/feriados/">Feriados</a><a href="/puntual/beneficios/">Gratificación y CTS</a><a href="/puntual/mensualidades/">Mensualidades</a><a href="/puntual/canastas/">Canastas</a></nav>
-    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu" data-menu-open><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="nav" aria-label="Principal"><a href="/puntual/feriados/" data-nav="feriados">Feriados</a><a href="/puntual/beneficios/" data-nav="beneficios">Gratificación y CTS</a><a href="/puntual/mensualidades/" data-nav="mensualidades">Mensualidades</a><a href="/puntual/canastas/" data-nav="canastas">Canastas</a></nav>
+    <div class="header-end">
+      <button class="country-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="picker" data-picker-open aria-label="Cambiar de país"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span data-cc-name>Perú</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu" data-menu-open><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
   </div>
 </header>
+<div class="picker" id="picker" role="dialog" aria-modal="true" aria-labelledby="picker-t" hidden>
+  <div class="picker-backdrop" data-picker-close></div>
+  <div class="picker-panel">
+    <div class="picker-head"><p class="picker-title" id="picker-t">Elige tu país</p><button class="menu-btn" type="button" aria-label="Cerrar" data-picker-close><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <p class="picker-sub">Adaptamos los feriados, los beneficios y la moneda.</p>
+    <div class="picker-list"><button type="button" data-pick="PE" aria-current="false"><span class="cc">PE</span><span class="n">Perú<small>Soles · S/</small></span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button><button type="button" data-pick="MX" aria-current="false"><span class="cc">MX</span><span class="n">México<small>Pesos · $</small></span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button><button type="button" data-pick="CO" aria-current="false"><span class="cc">CO</span><span class="n">Colombia<small>Pesos · $</small></span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button><button type="button" data-pick="CL" aria-current="false"><span class="cc">CL</span><span class="n">Chile<small>Pesos · $</small></span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button><button type="button" data-pick="AR" aria-current="false"><span class="cc">AR</span><span class="n">Argentina<small>Pesos · $</small></span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button><button type="button" data-pick="EC" aria-current="false"><span class="cc">EC</span><span class="n">Ecuador<small>Dólares · US$</small></span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button><button type="button" data-pick="BO" aria-current="false"><span class="cc">BO</span><span class="n">Bolivia<small>Bolivianos · Bs</small></span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>
+  </div>
+</div>
+<div class="country-banner hide" id="cc-banner" role="status"></div>
 <div class="sheet" id="menu" role="dialog" aria-modal="true" aria-label="Menú">
   <div class="sheet-backdrop" data-menu-close></div>
   <div class="sheet-panel">
     <div class="sheet-head"><a class="brand" href="/puntual/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f7a5f"/><circle cx="16" cy="16.5" r="8.5" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M16 16.5V11.2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="16.5" r="1.9" fill="#fff"/><circle cx="24.6" cy="7.4" r="3" fill="#f2b33d"/></svg><span>Puntual</span></a>
       <button class="menu-btn" type="button" aria-label="Cerrar menú" data-menu-close><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-    <div class="sheet-group"><p class="sheet-label">Feriados</p><a href="/puntual/feriados/">Feriados 2027<span>7 países</span></a><a href="/puntual/feriados/comparar/">Comparar países</a><a href="/puntual/feriado-trabajado/">Feriado trabajado<span>Perú</span></a></div><div class="sheet-group"><p class="sheet-label">Beneficios laborales</p><a href="/puntual/gratificacion/">Gratificación<span>Perú</span></a><a href="/puntual/cts/">CTS<span>Perú</span></a><a href="/puntual/liquidacion/">Liquidación<span>Perú</span></a><a href="/puntual/aguinaldo-mexico/">Aguinaldo<span>México</span></a><a href="/puntual/prima-colombia/">Prima de servicios<span>Colombia</span></a><a href="/puntual/aguinaldo-argentina/">Aguinaldo (SAC)<span>Argentina</span></a><a href="/puntual/decimos-ecuador/">Décimo tercero y cuarto<span>Ecuador</span></a><a href="/puntual/aguinaldo-bolivia/">Aguinaldo<span>Bolivia</span></a></div><div class="sheet-group"><p class="sheet-label">Familia y negocio</p><a href="/puntual/mensualidades/">Mensualidades universitarias</a><a href="/puntual/canastas/">Cotizador de canastas</a></div>
+    <div class="sheet-group"><p class="sheet-label">Feriados</p><a href="/puntual/feriados/">Feriados 2027<span>7 países</span></a><a href="/puntual/feriados/comparar/">Comparar países</a><a href="/puntual/feriado-trabajado/">Feriado trabajado<span>Perú</span></a></div><div class="sheet-group" data-menu-benefits><p class="sheet-label">Beneficios laborales</p><a href="/puntual/gratificacion/">Gratificación<span>Perú</span></a><a href="/puntual/cts/">CTS<span>Perú</span></a><a href="/puntual/liquidacion/">Liquidación<span>Perú</span></a><a href="/puntual/aguinaldo-mexico/">Aguinaldo<span>México</span></a><a href="/puntual/prima-colombia/">Prima de servicios<span>Colombia</span></a><a href="/puntual/aguinaldo-argentina/">Aguinaldo (SAC)<span>Argentina</span></a><a href="/puntual/decimos-ecuador/">Décimo tercero y cuarto<span>Ecuador</span></a><a href="/puntual/aguinaldo-bolivia/">Aguinaldo<span>Bolivia</span></a></div><div class="sheet-group"><p class="sheet-label">Familia y negocio</p><a href="/puntual/mensualidades/">Mensualidades universitarias</a><a href="/puntual/canastas/">Cotizador de canastas</a></div>
   </div>
 </div>
 <noscript><div class="old-browser">Para usar las calculadoras, activa JavaScript en tu navegador.</div></noscript>
@@ -54,7 +66,7 @@
       <h1>Tus fechas y tus pagos, claros.</h1>
       <p class="lead">Feriados, gratificación, CTS, aguinaldo y más. Calcula en segundos, con la ley a la mano y sin dejar tus datos en ningún lado.</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="/puntual/gratificacion/">Calcular mi gratificación <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-primary" id="hero-cta" href="/puntual/gratificacion/"><span>Calcular mi gratificación</span> <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn" href="/puntual/feriados/">Ver feriados 2027</a>
       </div>
       <ul class="hero-points">
@@ -66,12 +78,8 @@
     <div>
       <div class="next-card" id="next-card" aria-live="polite">
         <div class="next-card-top">
-          <span class="next-label">Próximo feriado</span>
-          <label class="sr-only" for="home-country">País</label>
-          <select class="select" id="home-country" style="width:auto;min-height:38px;font-size:.9rem;padding-left:12px">
-            <option value="PE">Perú</option><option value="MX">México</option><option value="CO">Colombia</option>
-            <option value="CL">Chile</option><option value="AR">Argentina</option><option value="EC">Ecuador</option><option value="BO">Bolivia</option>
-          </select>
+          <span class="next-label">Próximo feriado · <span data-cc-name>Perú</span></span>
+          <button class="btn btn-sm btn-ghost next-change" type="button" data-picker-open aria-label="Cambiar de país">Cambiar</button>
         </div>
         <div class="next-date">
           <div class="cal-chip"><span class="m" data-k="m">—</span><span class="d" data-k="d">—</span></div>
@@ -96,37 +104,73 @@
         <span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M7.5 13.5h2M11 13.5h2M14.5 13.5h2M7.5 17h2M11 17h2"/></svg></span><span class="tool-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         <h3>Feriados 2027</h3>
         <p>Feriados, días no laborables y fines de semana largos, mes a mes.</p>
-        <span class="tool-meta"><span class="tag">7 países</span></span>
+        <span class="tool-meta"><span class="tag" data-cc-name>Perú</span></span>
       </a>
-      <a class="tool" href="/puntual/gratificacion/">
+      <a class="tool" href="/puntual/gratificacion/" data-cc="PE">
         <span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="4.5" rx="1.2"/><path d="M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5M12 8v12.5"/><path d="M12 8S10.6 3.5 8 3.5a2.25 2.25 0 0 0 0 4.5h4ZM12 8s1.4-4.5 4-4.5a2.25 2.25 0 0 1 0 4.5h-4Z"/></svg></span><span class="tool-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         <h3>Gratificación</h3>
         <p>Cuánto te toca en julio y diciembre, con la bonificación del 9%.</p>
         <span class="tool-meta"><span class="tag">Perú</span></span>
       </a>
-      <a class="tool" href="/puntual/cts/">
+      <a class="tool" href="/puntual/cts/" data-cc="PE">
         <span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="15" rx="2.5"/><circle cx="12" cy="11.5" r="3.5"/><path d="M12 8v1M12 14v1M15.5 11.5h-1M9.5 11.5h-1M6 19v1.5M18 19v1.5"/></svg></span><span class="tool-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         <h3>CTS</h3>
         <p>Tu depósito de mayo o noviembre, completo o proporcional.</p>
         <span class="tool-meta"><span class="tag">Perú</span></span>
       </a>
-      <a class="tool" href="/puntual/liquidacion/">
+      <a class="tool" href="/puntual/liquidacion/" data-cc="PE">
         <span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18M11 12.5v2h2v-2"/></svg></span><span class="tool-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         <h3>Liquidación</h3>
         <p>Lo que te deben pagar al dejar un trabajo: CTS, gratificación y vacaciones truncas.</p>
         <span class="tool-meta"><span class="tag">Perú</span></span>
       </a>
-      <a class="tool" href="/puntual/feriado-trabajado/">
+      <a class="tool" href="/puntual/feriado-trabajado/" data-cc="PE">
         <span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="tool-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         <h3>Feriado trabajado</h3>
         <p>Cuánto te deben pagar si trabajas un feriado sin descanso a cambio.</p>
         <span class="tool-meta"><span class="tag">Perú</span></span>
       </a>
+      <a class="tool hide" href="/puntual/aguinaldo-mexico/" data-cc="MX">
+        <span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="4.5" rx="1.2"/><path d="M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5M12 8v12.5"/><path d="M12 8S10.6 3.5 8 3.5a2.25 2.25 0 0 0 0 4.5h4ZM12 8s1.4-4.5 4-4.5a2.25 2.25 0 0 1 0 4.5h-4Z"/></svg></span><span class="tool-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <h3>Aguinaldo</h3>
+        <p>Al menos 15 días de salario, completo o proporcional, con la parte exenta de ISR.</p>
+        <span class="tool-meta"><span class="tag">México</span></span>
+      </a>
+      <a class="tool hide" href="/puntual/prima-colombia/" data-cc="CO">
+        <span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="4.5" rx="1.2"/><path d="M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5M12 8v12.5"/><path d="M12 8S10.6 3.5 8 3.5a2.25 2.25 0 0 0 0 4.5h4ZM12 8s1.4-4.5 4-4.5a2.25 2.25 0 0 1 0 4.5h-4Z"/></svg></span><span class="tool-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <h3>Prima de servicios</h3>
+        <p>Tu prima de junio o diciembre, y tus cesantías e intereses del año.</p>
+        <span class="tool-meta"><span class="tag">Colombia</span></span>
+      </a>
+      <a class="tool hide" href="/puntual/aguinaldo-argentina/" data-cc="AR">
+        <span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="4.5" rx="1.2"/><path d="M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5M12 8v12.5"/><path d="M12 8S10.6 3.5 8 3.5a2.25 2.25 0 0 0 0 4.5h4ZM12 8s1.4-4.5 4-4.5a2.25 2.25 0 0 1 0 4.5h-4Z"/></svg></span><span class="tool-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <h3>Aguinaldo (SAC)</h3>
+        <p>La mitad del mejor sueldo de cada semestre, bruto y neto.</p>
+        <span class="tool-meta"><span class="tag">Argentina</span></span>
+      </a>
+      <a class="tool hide" href="/puntual/decimos-ecuador/" data-cc="EC">
+        <span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="4.5" rx="1.2"/><path d="M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5M12 8v12.5"/><path d="M12 8S10.6 3.5 8 3.5a2.25 2.25 0 0 0 0 4.5h4ZM12 8s1.4-4.5 4-4.5a2.25 2.25 0 0 1 0 4.5h-4Z"/></svg></span><span class="tool-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <h3>Décimo tercero y cuarto</h3>
+        <p>Tus décimos completos o proporcionales, con el salario básico de USD 500.</p>
+        <span class="tool-meta"><span class="tag">Ecuador</span></span>
+      </a>
+      <a class="tool hide" href="/puntual/aguinaldo-bolivia/" data-cc="BO">
+        <span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="4.5" rx="1.2"/><path d="M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5M12 8v12.5"/><path d="M12 8S10.6 3.5 8 3.5a2.25 2.25 0 0 0 0 4.5h4ZM12 8s1.4-4.5 4-4.5a2.25 2.25 0 0 1 0 4.5h-4Z"/></svg></span><span class="tool-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <h3>Aguinaldo de Navidad</h3>
+        <p>Un sueldo con el promedio de septiembre a noviembre, sin descuentos.</p>
+        <span class="tool-meta"><span class="tag">Bolivia</span></span>
+      </a>
+      <div class="tool hide" data-cc="CL" style="cursor:default">
+        <span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/></svg></span>
+        <h3>Beneficios en Chile</h3>
+        <p>En Chile no hay aguinaldo obligatorio por ley en el sector privado. La gratificación legal llegará pronto a Puntual.</p>
+        <span class="tool-meta"><span class="tag">Próximamente</span></span>
+      </div>
       <a class="tool" href="/puntual/beneficios/">
         <span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg></span><span class="tool-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        <h3>Aguinaldo y prima</h3>
-        <p>Aguinaldo de México, Argentina y Bolivia, prima de Colombia y décimos de Ecuador.</p>
-        <span class="tool-meta"><span class="tag">5 países</span></span>
+        <h3>Beneficios en otros países</h3>
+        <p>Gratificación, aguinaldo, prima y décimos: cómo se calculan y cuándo se pagan en cada país.</p>
+        <span class="tool-meta"><span class="tag">7 países</span></span>
       </a>
       <a class="tool" href="/puntual/feriados/comparar/">
         <span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v17M7 20.5h10M5 7.5h14M5 7.5 2.5 13.5a2.8 2.8 0 0 0 5 0L5 7.5ZM19 7.5l-2.5 6a2.8 2.8 0 0 0 5 0L19 7.5Z"/></svg></span><span class="tool-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -150,28 +194,20 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="paysec">
   <div class="wrap">
     <div class="section-head">
-      <h2>Fechas de pago en Perú, 2027</h2>
-      <p>Las cuatro fechas que todo trabajador en planilla debería tener en el calendario.</p>
+      <h2>Fechas de pago en <span data-cc-name>Perú</span>, 2027</h2>
+      <p>Las fechas que todo trabajador en planilla debería tener en el calendario.</p>
     </div>
     <div class="paydates" id="paydates">
-      <a class="paydate" href="/puntual/cts/" data-date="2027-05-15" style="text-decoration:none">
-        <div class="when">Hasta el sábado 15 de mayo</div><div class="what">Depósito de CTS</div><div class="note">Periodo noviembre 2026 – abril 2027</div>
-      </a>
-      <a class="paydate" href="/puntual/gratificacion/" data-date="2027-07-15" style="text-decoration:none">
-        <div class="when">Hasta el jueves 15 de julio</div><div class="what">Gratificación de Fiestas Patrias</div><div class="note">Periodo enero – junio 2027</div>
-      </a>
-      <a class="paydate" href="/puntual/cts/" data-date="2027-11-15" style="text-decoration:none">
-        <div class="when">Hasta el lunes 15 de noviembre</div><div class="what">Depósito de CTS</div><div class="note">Periodo mayo – octubre 2027</div>
-      </a>
-      <a class="paydate" href="/puntual/gratificacion/" data-date="2027-12-15" style="text-decoration:none">
-        <div class="when">Hasta el miércoles 15 de diciembre</div><div class="what">Gratificación de Navidad</div><div class="note">Periodo julio – diciembre 2027</div>
-      </a>
+      <a class="paydate" href="/puntual/cts/" style="text-decoration:none"><div class="when">Hasta el sábado 15 de mayo</div><div class="what">Depósito de CTS</div><div class="note">Periodo noviembre 2026 – abril 2027</div></a>
+      <a class="paydate" href="/puntual/gratificacion/" style="text-decoration:none"><div class="when">Hasta el jueves 15 de julio</div><div class="what">Gratificación de Fiestas Patrias</div><div class="note">Periodo enero – junio 2027</div></a>
+      <a class="paydate" href="/puntual/cts/" style="text-decoration:none"><div class="when">Hasta el lunes 15 de noviembre</div><div class="what">Depósito de CTS</div><div class="note">Periodo mayo – octubre 2027</div></a>
+      <a class="paydate" href="/puntual/gratificacion/" style="text-decoration:none"><div class="when">Hasta el miércoles 15 de diciembre</div><div class="what">Gratificación de Navidad</div><div class="note">Periodo julio – diciembre 2027</div></a>
     </div>
     <div class="btn-row mt-3">
-      <button class="btn btn-sm" type="button" id="paydates-ics"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.5 2H4.5l1.5-2Z"/><path d="M10 21h4"/></svg> Agregar las 4 fechas a mi calendario</button>
+      <button class="btn btn-sm" type="button" id="paydates-ics"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.5 2H4.5l1.5-2Z"/><path d="M10 21h4"/></svg> Agregar estas fechas a mi calendario</button>
     </div>
   </div>
 </section>
@@ -208,7 +244,7 @@
   </div>
 </footer>
 <div class="toast" role="status" aria-live="polite" id="toast"></div>
-<script type="module" src="/puntual/assets/js/core.js?v=fdbd8f45"></script>
-<script type="module" src="/puntual/assets/js/home.js?v=fdbd8f45"></script>
+<script type="module" src="/puntual/assets/js/core.js?v=2ebe7c99"></script>
+<script type="module" src="/puntual/assets/js/home.js?v=2ebe7c99"></script>
 </body>
 </html>

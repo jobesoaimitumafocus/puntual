@@ -1,4 +1,4 @@
-import { $, $$, today, daysBetween, MONTHS, MONTHS_SHORT, WEEKDAYS_SHORT, capitalize, esc, BASE } from "./core.js";
+import { $, $$, today, daysBetween, MONTHS, MONTHS_SHORT, WEEKDAYS_SHORT, capitalize, esc, BASE, getCountry, onCountry } from "./core.js";
 import { COUNTRIES, list, stats, upcoming, isRestCat } from "./holidays.js";
 
 let year = 2027;
@@ -8,8 +8,9 @@ function render() {
   const now = today();
   const rows = Object.entries(COUNTRIES).map(([code, c]) => ({ code, c, st: stats(code, year), next: upcoming(code, now, 1)[0] }));
   const maxT = Math.max(...rows.map((r) => r.st.total));
-  $("#tbody").innerHTML = rows.map(({ code, c, st, next }) => `<tr>
-    <td><a href="${BASE}feriados/?pais=${code.toLowerCase()}&anio=${year}">${c.name}</a></td>
+  const mine = getCountry();
+  $("#tbody").innerHTML = rows.map(({ code, c, st, next }) => `<tr${code === mine ? ' class="is-mine"' : ""}>
+    <td><a href="${BASE}feriados/?pais=${code.toLowerCase()}&anio=${year}">${c.name}</a>${code === mine ? ' <span class="tag t-n">Tu país</span>' : ""}</td>
     <td class="n${st.total === maxT ? " yes" : ""}">${st.total}</td><td class="n">${st.weekday}</td><td class="n">${st.longs}</td>
     <td>${next ? `${esc(next.name)} <span class="muted">· ${next.dt.getDate()} ${MONTHS_SHORT[next.dt.getMonth()]} ${next.dt.getFullYear() !== year ? next.dt.getFullYear() : ""}</span>` : "—"}</td></tr>`).join("");
 
@@ -30,4 +31,5 @@ function render() {
   }).join("")}</ul></div>`).join("");
 }
 $$("input[name=year]").forEach((r) => r.addEventListener("change", () => { year = Number(r.value); render(); }));
+onCountry(() => render());
 render();

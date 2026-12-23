@@ -1,6 +1,8 @@
 // Puntual — utilidades comunes (formato, fechas, compartir, guardado local, interfaz).
 
-export const BASE = document.body?.dataset.base || "/";
+import { COUNTRY, ORDER } from "./countries.js";
+
+export const BASE = (typeof document !== "undefined" && document.body?.dataset.base) || "/";
 
 /* ---------- Monedas ---------- */
 
@@ -13,6 +15,9 @@ const MONEY = {
   BOB: { sym: "Bs", th: ".", dec: ",", d: 2 },
   CLP: { sym: "$", th: ".", dec: ",", d: 0 },
 };
+
+/** Símbolo de la moneda: S/, $, US$, Bs. */
+export function symbol(cur = "PEN") { return (MONEY[cur] || MONEY.PEN).sym; }
 
 export function formatNumber(value, cur = "PEN", decimals) {
   const c = MONEY[cur] || MONEY.PEN;
@@ -273,14 +278,87 @@ export function downloadICS(filename, events) {
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
 
-/** País preferido: el guardado, el del idioma del navegador (es-MX…) o Perú. */
+/* ---------- País elegido (uno solo para todo el sitio) ---------- */
+
+/** País preferido: el elegido, el del idioma del navegador (es-MX…) o Perú. */
 export function guessCountry() {
-  const ok = ["PE", "MX", "CO", "CL", "AR", "EC", "BO"];
   const saved = store.get("country");
-  if (ok.includes(saved)) return saved;
+  if (ORDER.includes(saved)) return saved;
   const lang = (typeof navigator !== "undefined" ? (navigator.languages || [navigator.language || ""]) : []).join(",");
   const m = lang.match(/es-(PE|MX|CO|CL|AR|EC|BO)/i);
   return m ? m[1].toUpperCase() : "PE";
+}
+export const getCountry = guessCountry;
+
+/** Cambia el país en todo el sitio. active = lo eligió la persona (no una carga de página). */
+export function setCountry(code, { active = true } = {}) {
+  if (!ORDER.includes(code)) return;
+  store.set("country", code);
+  applyCountry(code, active);
+  window.dispatchEvent(new CustomEvent("puntual:country", { detail: { code, active } }));
+}
+
+export function onCountry(fn) {
+  window.addEventListener("puntual:country", (e) => fn(e.detail.code, e.detail.active));
+}
+
+function applyCountry(code, active) {
+  const c = COUNTRY[code];
+  document.body.dataset.cc = code;
+  document.querySelectorAll("[data-cc-name]").forEach((el) => (el.textContent = c.name));
+  document.querySelectorAll("[data-cc-code]").forEach((el) => (el.textContent = code));
+  document.querySelectorAll("#picker [data-pick]").forEach((b) => b.setAttribute("aria-current", b.dataset.pick === code ? "true" : "false"));
+  // Navegación: el enlace de beneficios apunta al beneficio del país
+  const navB = document.querySelector('.nav [data-nav="beneficios"]');
+  if (navB) { navB.textContent = c.nav.label; navB.href = BASE + c.nav.path; }
+  // Menú: los beneficios del país primero
+  const g = document.querySelector("[data-menu-benefits]");
+  if (g) {
+    const rows = c.tools.map((t) => `<a href="${BASE}${t.path}">${esc(t.title)}</a>`).join("")
+      || `<a href="${BASE}beneficios/">Beneficios en ${esc(c.name)}<span>Pronto</span></a>`;
+    g.innerHTML = `<p class="sheet-label">Beneficios en ${esc(c.name)}</p>${rows}<a href="${BASE}beneficios/">Otros países<span>${ORDER.length - 1}</span></a>`;
+  }
+  // Páginas de un solo país
+  const pageCC = document.body.dataset.ccPage;
+  const banner = document.getElementById("cc-banner");
+  if (pageCC && banner) {
+    if (pageCC === code) { banner.classList.add("hide"); return; }
+    const target = c.tools[0];
+    if (active && target) { location.href = BASE + target.path; return; }
+    banner.innerHTML = `<div class="wrap"><p>Esta calculadora es para <strong>${esc(COUNTRY[pageCC].name)}</strong>.${target ? ` En ${esc(c.name)}, el beneficio es otro.` : ` Para ${esc(c.name)} todavía no tenemos esta calculadora.`}</p>
+      ${target ? `<a class="btn btn-sm btn-primary" href="${BASE}${target.path}">Ir a ${esc(target.title)}</a>` : `<a class="btn btn-sm" href="${BASE}beneficios/">Ver beneficios por país</a>`}</div>`;
+    banner.classList.remove("hide");
+  }
+}
+
+function initPicker() {
+  const picker = document.getElementById("picker");
+  if (!picker) return;
+  let opener = null;
+  const open = (e) => {
+    opener = e?.currentTarget || null;
+    picker.hidden = false;
+    document.querySelectorAll("[data-picker-open]").forEach((b) => b.setAttribute("aria-expanded", "true"));
+    (picker.querySelector('[aria-current="true"]') || picker.querySelector("[data-pick]"))?.focus();
+  };
+  const close = () => {
+    picker.hidden = true;
+    document.querySelectorAll("[data-picker-open]").forEach((b) => b.setAttribute("aria-expanded", "false"));
+    opener?.focus();
+  };
+  document.querySelectorAll("[data-picker-open]").forEach((b) => b.addEventListener("click", (e) => {
+    // Si el menú está abierto, lo cerramos antes
+    document.getElementById("menu")?.classList.remove("is-open");
+    document.documentElement.style.overflow = "";
+    picker.hidden ? open(e) : close();
+  }));
+  picker.querySelectorAll("[data-picker-close]").forEach((el) => el.addEventListener("click", close));
+  picker.querySelectorAll("[data-pick]").forEach((b) => b.addEventListener("click", () => {
+    const code = b.dataset.pick;
+    close();
+    if (code !== getCountry()) { setCountry(code); toast(`Ahora ves ${COUNTRY[code].name}`); }
+  }));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !picker.hidden) close(); });
 }
 
 /* ---------- Arranque común ---------- */
@@ -316,7 +394,9 @@ function initPrint() {
   document.querySelectorAll("[data-print]").forEach((b) => b.addEventListener("click", () => window.print()));
 }
 
-if (typeof document !== "undefined") {
+if (typeof document !== "undefined" && document.body) {
   initHeader();
   initPrint();
+  initPicker();
+  applyCountry(getCountry(), false);
 }

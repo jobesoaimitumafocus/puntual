@@ -1,6 +1,6 @@
-import { $, $$, money, persistForm, readForm, longDate } from "./core.js";
-import { showResult, bindResultActions, readMoney, readDate } from "./ui.js";
-import { ecDecimoTercero, ecDecimoCuarto, commercialDays, VALUES, d } from "./calc.js";
+import { $, $$, money, persistForm, readForm, longDate } from "./core.js?v=2ebe7c99";
+import { showResult, bindResultActions, readMoney, readDate } from "./ui.js?v=2ebe7c99";
+import { ecDecimoTercero, ecDecimoCuarto, commercialDays, VALUES, d } from "./calc.js?v=2ebe7c99";
 
 const form = $("#form");
 const saved = persistForm(form, "dec-ec");

@@ -213,21 +213,39 @@ STEPS = """<div class="panel" id="steps">
 </div>"""
 
 
+COUNTRIES_PICK = [("PE", "Perú", "Soles · S/"), ("MX", "México", "Pesos · $"), ("CO", "Colombia", "Pesos · $"), ("CL", "Chile", "Pesos · $"),
+                  ("AR", "Argentina", "Pesos · $"), ("EC", "Ecuador", "Dólares · US$"), ("BO", "Bolivia", "Bolivianos · Bs")]
+
+
 def header(active):
     links = "".join(
-        f'<a href="{b(p)}"{" aria-current=\"page\"" if k == active else ""}>{label}</a>' for k, label, p in NAV)
+        f'<a href="{b(p)}" data-nav="{k}"{" aria-current=\"page\"" if k == active else ""}>{label}</a>' for k, label, p in NAV)
+    pick = "".join(f'<button type="button" data-pick="{c}" aria-current="false"><span class="cc">{c}</span><span class="n">{n}<small>{cur}</small></span>{icon("check")}</button>' for c, n, cur in COUNTRIES_PICK)
     groups = ""
     for title, items in MENU:
         rows = "".join(f'<a href="{b(p)}">{label}{f"<span>{note}</span>" if note else ""}</a>' for label, p, note in items)
-        groups += f'<div class="sheet-group"><p class="sheet-label">{title}</p>{rows}</div>'
+        attr = ' data-menu-benefits' if title.startswith("Beneficios") else ""
+        groups += f'<div class="sheet-group"{attr}><p class="sheet-label">{title}</p>{rows}</div>'
     return f'''<a class="skip" href="#main">Saltar al contenido</a>
 <header class="site-header" id="top">
   <div class="wrap">
     <a class="brand" href="{b()}" aria-label="Puntual, inicio">{BRAND_MARK}<span>Puntual</span><span class="beta">Beta</span></a>
     <nav class="nav" aria-label="Principal">{links}</nav>
-    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu" data-menu-open>{icon("menu")}</button>
+    <div class="header-end">
+      <button class="country-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="picker" data-picker-open aria-label="Cambiar de país">{icon("globe")}<span data-cc-name>Perú</span>{icon("chevron-down")}</button>
+      <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu" data-menu-open>{icon("menu")}</button>
+    </div>
   </div>
 </header>
+<div class="picker" id="picker" role="dialog" aria-modal="true" aria-labelledby="picker-t" hidden>
+  <div class="picker-backdrop" data-picker-close></div>
+  <div class="picker-panel">
+    <div class="picker-head"><p class="picker-title" id="picker-t">Elige tu país</p><button class="menu-btn" type="button" aria-label="Cerrar" data-picker-close>{icon("x")}</button></div>
+    <p class="picker-sub">Adaptamos los feriados, los beneficios y la moneda.</p>
+    <div class="picker-list">{pick}</div>
+  </div>
+</div>
+<div class="country-banner hide" id="cc-banner" role="status"></div>
 <div class="sheet" id="menu" role="dialog" aria-modal="true" aria-label="Menú">
   <div class="sheet-backdrop" data-menu-close></div>
   <div class="sheet-panel">
@@ -297,7 +315,7 @@ def page(meta, body, ver):
 <link rel="stylesheet" href="{b("assets/css/site.css")}?v={ver}">
 {jsonld(meta, url)}
 </head>
-<body data-base="{SITE["base"]}" data-page="{meta.get("nav", "")}">
+<body data-base="{SITE["base"]}" data-page="{meta.get("nav", "")}"{f' data-cc-page="{meta["country"]}"' if meta.get("country") else ""}>
 {header(meta.get("nav"))}
 <noscript><div class="old-browser">Para usar las calculadoras, activa JavaScript en tu navegador.</div></noscript>
 <script nomodule>document.body.insertAdjacentHTML("afterbegin", '<div class="old-browser">Tu navegador es muy antiguo y algunas herramientas no funcionarán. Actualízalo o usa Chrome, Safari, Edge o Firefox.</div>');</script>
@@ -326,6 +344,12 @@ def build():
     for f in (SRC / "static").iterdir():
         shutil.copy(f, OUT / f.name)
     ver = asset_version()
+    # Las importaciones entre módulos llevan la misma versión que las etiquetas <script>:
+    # así cada módulo se carga UNA sola vez (core.js?v=… y core.js serían dos copias distintas)
+    for js in (OUT / "assets" / "js").glob("*.js"):
+        code = js.read_text(encoding="utf-8")
+        code = re.sub(r'(from\s+"\./[\w-]+\.js)(")', rf'\1?v={ver}\2', code)
+        js.write_text(code, encoding="utf-8")
 
     urls = []
     for src in sorted((SRC / "pages").glob("*.html")):

@@ -1,8 +1,10 @@
-import { $, $$, today, daysBetween, longDate, MONTHS_SHORT, capitalize, store, downloadICS, BASE, esc, guessCountry } from "./core.js";
-import { COUNTRIES, upcoming } from "./holidays.js";
+import { $, $$, today, daysBetween, longDate, MONTHS_SHORT, WEEKDAYS, MONTHS, capitalize, downloadICS, BASE, esc, getCountry, onCountry, parseISO } from "./core.js?v=2ebe7c99";
+import { COUNTRIES, upcoming } from "./holidays.js?v=2ebe7c99";
+import { COUNTRY } from "./countries.js?v=2ebe7c99";
 
 function renderNext(country) {
   const card = $("#next-card");
+  if (!card) return;
   const k = (name) => card.querySelector(`[data-k="${name}"]`);
   const now = today();
   const next = upcoming(country, now, 4);
@@ -22,28 +24,47 @@ function renderNext(country) {
   k("link").textContent = `Ver todos los feriados de ${COUNTRIES[country].name}`;
 }
 
-const sel = $("#home-country");
-if (sel) {
-  sel.value = guessCountry();
-  renderNext(sel.value);
-  sel.addEventListener("change", () => { store.set("country", sel.value); renderNext(sel.value); });
+function whenText(p) {
+  const dt = parseISO(p.date);
+  return `${p.before ? "Antes del" : "Hasta el"} ${WEEKDAYS[dt.getDay()]} ${dt.getDate()} de ${MONTHS[dt.getMonth()]}`;
 }
 
-// Resalta la próxima fecha de pago
-const now = today();
-const cards = $$("#paydates [data-date]");
-const nextPay = cards.find((c) => {
-  const [y, m, d] = c.dataset.date.split("-").map(Number);
-  return new Date(y, m - 1, d) >= now;
-});
-nextPay?.classList.add("is-next");
+function renderPay(code) {
+  const c = COUNTRY[code];
+  const sec = $("#paysec");
+  if (!sec) return;
+  sec.classList.toggle("hide", !c.pay.length);
+  if (!c.pay.length) return;
+  const now = today();
+  const nextIdx = c.pay.findIndex((p) => parseISO(p.date) >= now);
+  $("#paydates").innerHTML = c.pay.map((p, i) =>
+    `<a class="paydate${i === nextIdx ? " is-next" : ""}" href="${BASE}${p.path}" style="text-decoration:none">
+      <div class="when">${esc(whenText(p))}</div><div class="what">${esc(p.what)}</div><div class="note">${esc(p.note)}</div></a>`).join("");
+}
+
+function renderHero(code) {
+  const c = COUNTRY[code];
+  const cta = $("#hero-cta");
+  if (cta) { cta.href = BASE + c.cta.path; cta.querySelector("span").textContent = c.cta.label; }
+  $$("main [data-cc]").forEach((el) => el.classList.toggle("hide", el.dataset.cc !== code));
+}
+
+function render(code) {
+  renderHero(code);
+  renderNext(code);
+  renderPay(code);
+}
+
+render(getCountry());
+onCountry((code) => render(code));
 
 $("#paydates-ics")?.addEventListener("click", () => {
-  downloadICS("fechas-de-pago-peru-2027.ics", [
-    { date: "2027-05-15", title: "Depósito de CTS (vence)", description: "Periodo noviembre 2026 – abril 2027. Calcula tu monto en Puntual.", alarmDays: 3 },
-    { date: "2027-07-15", title: "Gratificación de Fiestas Patrias (vence)", description: "Periodo enero – junio 2027, con bonificación extraordinaria.", alarmDays: 3 },
-    { date: "2027-11-15", title: "Depósito de CTS (vence)", description: "Periodo mayo – octubre 2027.", alarmDays: 3 },
-    { date: "2027-12-15", title: "Gratificación de Navidad (vence)", description: "Periodo julio – diciembre 2027, con bonificación extraordinaria.", alarmDays: 3 },
-  ]);
+  const c = COUNTRY[getCountry()];
+  const slug = c.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  downloadICS(`fechas-de-pago-${slug}-2027.ics`, c.pay.map((p) => ({
+    date: p.date,
+    title: `${p.what} (${p.before ? "antes de esta fecha" : "vence"})`,
+    description: `${p.note}. Calcula tu monto en Puntual.`,
+    alarmDays: 3,
+  })));
 });
-
